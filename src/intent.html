@@ -16,7 +16,7 @@
   This attribute is similar to the <a href="https://www.w3.org/TR/wai-aria-1.1/#aria-label"><code class="attribute">aria-label</code></a> attribute
   with some important distinctions.
   In terms of accessibility, the major difference is that <code class="attribute">intent</code>
-  does <em>not</em> affect braille generation.
+  might <em>not</em> affect braille generation.
   Most languages have a separate braille code for math, so the words used for speech should not be affected by braille generation.
   Some languages, such as English, have more than one braille math code, and it is impossible for the author to know which is desired by the reader.
   Hence, even if the author knew the (math) braille for the element, they could not override <code class="attribute">aria-label</code>
@@ -136,7 +136,7 @@ S                  := [ \t\n\r]*
      form, such as `:infix`, or indirectly affect the style of speech
      with properties such as `:unit` or `:chemistry`.
  
-     <p>The list of properties supported by any system is open but should include
+     <p>The list of properties supported by any system is open but SHOULD include
      the core properties as described below.</p>
     </dd>
 
@@ -330,7 +330,7 @@ S                  := [ \t\n\r]*
      specific audio, replacement text or braille renderings, as appropriate.
      It can also help clarify argument order.
      However, because common notations have many specialized ways of being spoken, the AT
-     is NOT constrained to use the hint as given.  For example, AT may
+     is not constrained to use the hint as given.  For example, AT may
      vocalize a fraction marked up with <code>&lt;mfrac></code>
      as <q>three quarters</q> or <q>three over x</q>
      or may vocalize an inline fraction marked up as <code>&lt;mo>/&lt;/mo></code>
@@ -649,7 +649,7 @@ will be read as <q>Watts</q> and <code>&lt;mo>/&lt;/mo></code> as <q>per</q>, gi
     <ol>
      <li>If an <code class="attribute">intent</code>
      attribute does not match the grammar <a href="#mixing_intent_grammar"></a>,
-     then the processor should act as if the attribute were not
+     then the processor SHOULD act as if the attribute were not
      present.
      Typically this will result in a suitable fallback text being
      generated from the MathML element and its descendants. Note that
@@ -658,7 +658,7 @@ will be read as <q>Watts</q> and <code>&lt;mo>/&lt;/mo></code> as <q>per</q>, gi
      expression should be used.</li>
      <li>If a `reference` such as `$x` does not correspond to an <code
      class="attribute">arg</code> attribute with value `x` on a
-     descendant element, the processor should act as if the reference
+     descendant element, the processor SHOULD act as if the reference
      were replaced by the literal `_dollar_x`.</li>
     </ol>
    </section>
@@ -912,7 +912,7 @@ the following example</p>
        <div class="example mathml mmlcore">
 <pre>
 &lt;mrow intent=":literal"&gt;
-    &lt;msubsup intent="binomial-coefficent($power, $term)"&gt;
+    &lt;msubsup intent="binomial-coefficient($power, $term)"&gt;
         &lt;mi&gt;C&lt;/mi&gt;
         &lt;mi arg="term"&gt;k&lt;/mi&gt;
         &lt;mi arg="power"&gt;n&lt;/mi&gt;
@@ -920,7 +920,7 @@ the following example</p>
 &lt;/mrow&gt;
 &lt;mtext&gt;&#160;s'écrit en anglais, généralement,&#160;&lt;/mtext&gt;
 &lt;mrow intent=":literal"&gt;
-    &lt;mrow intent="binomial-coefficent($power, $term)"&gt;
+    &lt;mrow intent="binomial-coefficient($power, $term)"&gt;
         &lt;mo&gt;(&lt;/mo&gt;
         &lt;mtable&gt;
             &lt;mtr&gt;&lt;mtd arg="power"&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/mtd&gt;&lt;/mtr&gt;

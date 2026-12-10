@@ -60,20 +60,20 @@
    <ol>
 
     <li>
-     <p>A MathML-input-conformant processor must
+     <p>A MathML-input-conformant processor MUST
      accept all valid MathML expressions; it should appropriately translate all
      MathML expressions into application-specific form allowing native
      application operations to be performed.</p>
     </li>
 
     <li>
-     <p>A MathML-output-conformant processor must
+     <p>A MathML-output-conformant processor MUST
      generate valid MathML, appropriately representing all
      application-specific data.</p>
     </li>
 
     <li>
-     <p>A MathML-round-trip-conformant processor must
+     <p>A MathML-round-trip-conformant processor MUST
      preserve MathML equivalence. Two MathML expressions are
      &#x201c;equivalent&#x201d; if and only if both expressions have the
      same interpretation (as stated by the MathML
@@ -317,7 +317,7 @@
       <section>
       <h3 id="privacy">Privacy Considerations</h3>
   <p>Web platform implementations of MathML should implement [[MathML-Core]],
-  and so the <a href="https://www.w3.org/TR/mathml-core/privacy-considerations">Privacy Considerations</a>  specified there apply in addition to the
+  and so the <a href="https://www.w3.org/TR/mathml-core/#privacy-considerations">Privacy Considerations</a>  specified there apply in addition to the
   considerations listed below.</p>
   
   <section>
@@ -366,7 +366,7 @@
     class="attribute">definitionURL</code>, <code
     class="attribute">cd</code>, and <code
     class="element">csymbol</code> should be treated as opaque
-    identifiers in web contexts. User agents must not automatically
+    identifiers in web contexts. User agents MUST NOT automatically
     fetch, resolve, or dereference them during parsing, rendering, or
     accessibility processing unless an application explicitly requests
     such resolution subject to the host environment’s normal fetch and
@@ -386,7 +386,7 @@
 
   <section>
     <h4 id="security_href">href</h4>
-    <p>In web contexts, MathML <code class="attribute">href</code> must not create link,
+    <p>In web contexts, MathML <code class="attribute">href</code> MUST NOT create link,
     navigation, URL-scheme, referrer, script-execution, download, or
     target-handling capabilities beyond those allowed by the host
     environment’s ordinary link model. <code class="attribute">href</code>
@@ -416,7 +416,7 @@
   <p>In web contexts, external annotation references via <code
   class="element">annotation</code> <code class="attribute">src</code>
   or <code class="element">annotation-xml</code> <code
-  class="attribute">src</code> must not be fetched automatically
+  class="attribute">src</code> MUST NOT be fetched automatically
   during parsing, rendering, accessibility-tree construction, or other
   passive processing. Any processor that expands or exports external
   annotation content should treat the reference as an explicit
@@ -428,7 +428,7 @@
 
     <section>
       <h4 id="security_mglyph">mglyph</h4>
-	<p>Web implementations and polyfills must treat <code
+	<p>Web implementations and polyfills MUST treat <code
 	class="element">mglyph</code> resource loading like ordinary
 	image loading: subject to CSP, referrer policy, mixed-content
 	blocking, credential rules, and canvas tainting where

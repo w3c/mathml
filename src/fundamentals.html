@@ -80,7 +80,7 @@
    <p>HTML does not support namespace extensibility in the same way. The HTML parser
    has in-built knowledge of the HTML, SVG, and MathML namespaces. <code class="attribute">xmlns</code> attributes are
    just treated as normal attributes. Thus, when using the HTML serialisation of MathML,
-   prefixed element names must not be used. <code class="attribute">xmlns</code>=<code class="attributevalue">http://www.w3.org/1998/Math/MathML</code>
+   prefixed element names MUST NOT be used. <code class="attribute">xmlns</code>=<code class="attributevalue">http://www.w3.org/1998/Math/MathML</code>
    may be used on the <code class="element">math</code> element; it will be ignored by the HTML parser.
 
    If a MathML expression is likely to be in contexts where it may be parsed by an XML
@@ -241,7 +241,7 @@
        <td id="type_uri"><dfn class="no-export"><em>URI</em></dfn></td>
        <td>a Uniform Resource Identifier [[RFC3986]]. Note that the attribute value
        is typed in the schema as anyURI which allows any sequence of XML characters.
-       Systems needing to use this string as a URI must encode the bytes of the UTF-8 encoding
+       Systems needing to use this string as a URI MUST encode the bytes of the UTF-8 encoding
        of any characters not allowed in URI using %HH encoding where HH are the byte value
        in hexadecimal.
        This ensures that such an attribute value may be interpreted as an IRI,
@@ -738,7 +738,7 @@
 
   <p>MathML specifies a single top-level or root <code class="element">math</code> element,
   which encapsulates each instance of
-  MathML markup within a document.  All other MathML content must be
+  MathML markup within a document.  All other MathML content MUST be
   contained in a <code class="element">math</code> element; in other words,
   every valid MathML expression is wrapped in outer
   <code class="starttag">&lt;math&gt;</code> tags. The <code class="element">math</code>

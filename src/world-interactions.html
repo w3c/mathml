@@ -357,7 +357,7 @@
      <code class="element">math</code> element, the text version SHOULD generally omit the XML
      declaration, DOCTYPE declaration, and other XML prolog material that
      would appear before the <code class="element">math</code> element.  The Unicode
-     text version of the data SHOULD always be the last flavor exported,
+     text version of the data SHOULD be the last flavor exported,
      following the principle that exported flavors should be ordered with
      the most specific flavor first and the least specific flavor last.
      </p>
@@ -788,7 +788,7 @@
 
   <p>In the standard schema, elements from other namespaces
   are not allowed, but attributes from other namespaces are permitted.
-  MathML processors that encounter unknown XML markup should behave
+  MathML processors that encounter unknown XML markup SHOULD behave
   as follows:
   </p>
   <ol>
@@ -818,7 +818,7 @@
   elements. For example, a common extension is to extend the MathML schema such that
   elements from non-MathML namespaces are
   allowed in token elements, but not in other elements. MathML processors that
-  encounter unknown markup should behave as follows:
+  encounter unknown markup SHOULD behave as follows:
   </p>
   <ol>
 
