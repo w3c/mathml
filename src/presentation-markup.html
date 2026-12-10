@@ -7957,10 +7957,11 @@ MathML.</p>
  <p>Below is a simple multiplication example that illustrates the use of <code class="element">msgroup</code> and
  the <code class="attribute">shift</code> attribute. The first <code class="element">msgroup</code> is implied and doesn't
  change the layout.
- The second <code class="element">msgroup</code> could also be removed, but <code class="element">msrow</code> would be needed for last two children.
- They <code class="element">msrow</code> would need to set the
- <code class="attribute">position</code> or <code class="attribute">shift</code> attributes,
- or would add <code class="element emptytag">&lt;mrow/&gt;</code> elements to pad the digits on the right.
+ The second <code class="element">msgroup</code> could also be removed, but <code class="element">msrow</code> would then be needed for the last two children.
+ Those <code class="element">msrow</code> elements would need to set the
+ <code class="attribute">position</code> or <code class="attribute">shift</code> attributes.
+ Alternatively, the <code class="element">mstack</code> could set <code class="attribute">stackalign</code>="<code class="attributevalue">right</code>"
+ and pad the digits on the right with <code class="element emptytag">&lt;mrow/&gt;</code> elements.
  </p>
  
  <div class="example mathml mml4p">
