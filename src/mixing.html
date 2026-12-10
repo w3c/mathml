@@ -33,7 +33,7 @@
 
   <p>The <code class="element">semantics</code> element is considered
   to be both a presentation element and a content element and may be
-  used in either context.  All MathML processors should process the
+  used in either context.  All MathML processors SHOULD process the
   <code class="element">semantics</code> element, even if they only
   process one of these two subsets of MathML, or
   [[MathML-Core]].
@@ -958,7 +958,7 @@
 
     <p>
      For parallel markup, all of the <code class="attribute">id</code> attributes referenced by any <code class="attribute">xref</code>
-     attribute should be in the <em>same</em> branch of an enclosing
+     attribute MUST be in the <em>same</em> branch of an enclosing
      <code class="element">semantics</code> element.  This constraint guarantees that the
      cross-references do not create unintentional cycles.  This restriction
      does <em>not</em> exclude the use of <code class="attribute">id</code> attributes within

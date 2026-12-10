@@ -3728,7 +3728,7 @@ MathML.</p>
  <section>
  <h6><code class="starttag">&lt;mrow&gt;</code> of one argument</h6>
  
- <p>MathML renderers are required to treat an <code class="element">mrow</code>
+ <p>MathML renderers MUST treat an <code class="element">mrow</code>
  element containing exactly one argument as equivalent in all ways to
  the single argument occurring alone, provided there are no attributes
  on the <code class="element">mrow</code> element. If there are
@@ -4929,7 +4929,7 @@ MathML.</p>
    <code class="element">mo</code> elements, as described in <a href="#presm_mo"></a>. Thus, any <code class="element">mfenced</code>
    element is completely equivalent to an expanded form described below.</p>
 
-   <p>A renderer that supports this recommendation is required to
+   <p>A renderer that supports this recommendation MUST
    render either of these forms in exactly the same way. Note that
    while <code class="element">mfenced</code> might be more convenient
    for authors or authoring software, only the expanded form
@@ -8397,9 +8397,7 @@ MathML.</p>
  processed by two or more nested maction elements, the innermost
  maction element of each action type should respond to the event.</p>
  
- <p>The <code class="attribute">actiontype</code> values are open-ended. If another value is given and it requires additional attributes, which should begin with "data-" or in XML they may be in a different namespace.</p>
- 
- <dl>
+<p>The <code class="attribute">actiontype</code> values are open-ended. If another value is given and it requires additional attributes, then in HTML the names of those attributes should begin with "data-". In XML, the additional attributes may be in a different namespace.</p> <dl>
  
   <dt>&lt;maction actiontype="highlight" data-color="red" data-background="yellow"&gt; expression
  &lt;/maction&gt;</dt>
