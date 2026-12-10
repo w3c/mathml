@@ -729,12 +729,12 @@ will be read as <q>Watts</q> and <code>&lt;mo>/&lt;/mo></code> as <q>per</q>, gi
 </pre>
 <blockquote>
   <ul>
-    <li> en: <i>x to the n-th power</i></li>
+    <li> with or without the <code>intent</code> attribute: en: <i>x to the n-th power</i></li>
 </ul>
 </blockquote>
 <p>The <code>:common</code> reading in this case matches the reading specified by the <code>intent</code>.
 If the <code>power</code> concept should not be inferred, an intent of <code>:literal</code> could be used
-to produce a reading <i>x begin superscript n end superscript</i>.</p>
+to produce a reading such as <i>x begin superscript n end superscript</i>.</p>
 </div>
 
 <div class="example mathml mmlcore">
@@ -744,13 +744,13 @@ to produce a reading <i>x begin superscript n end superscript</i>.</p>
   &lt;mi arg="op" intent="transpose">T&lt;/mi>
 &lt;/msup>
 </pre>
-<blockquote><ul><li>without intent:<br/>
+<blockquote><ul><li>without the <code>intent</code> attribute, assuming the <code>:common</code> default reading:<br/>
     en: <i>A to the T-th power</i></li>
     <li>with intent: <br/>
         en: <i>transpose of A</i></li></ul>
 </blockquote>
 </div>
-<p>However, with a property, this example might be read differently, in particular in different languages.</p>
+<p>However, using a property, this example might be read differently, in particular in different languages.</p>
 <div class="example mathml mmlcore">
 <pre>
 &lt;msup intent="$op :postfix ($a)">
@@ -760,7 +760,7 @@ to produce a reading <i>x begin superscript n end superscript</i>.</p>
 </pre>
 <blockquote>
     <ul>
-        <li>without intent:<br/>
+        <li>without the <code>intent</code> attributes, assuming the <code>:common</code> default reading:<br/>
             en: <i>A to the T-th power</i></li>
         <li>with intent:<br/>
     ar: <span dir="rtl">حرف كبير المنقول</span> A<br/>
@@ -780,8 +780,8 @@ to produce a reading <i>x begin superscript n end superscript</i>.</p>
   &lt;mi>&#x2032;&lt;/mi>
 &lt;/msup>
 </pre>
-<blockquote><ul><li>without intent:<br/>
-    en: <i>f prime</i></li>
+<blockquote><ul><li>without the <code>intent</code> attribute, assuming the <code>:common</code> default reading:<br/>
+    en: <i>f to the prime</i></li>
     <li>with intent:<br/>
         en: <i>derivative of f</i>
     </li>
@@ -810,8 +810,8 @@ to produce a reading <i>x begin superscript n end superscript</i>.</p>
 </pre>
 <blockquote>
     <ul>
-        <li>without intent:<br/>
-            en: <i>x prime</i>
+        <li>without the <code>intent</code> attributes, assuming the <code>:common</code> default reading:<br/>
+            en: <i>x to the prime</i>
         </li>
         <li>with intent:<br/>
             all languages: <i>x new</i>
@@ -831,8 +831,8 @@ to produce a reading <i>x begin superscript n end superscript</i>.</p>
 </pre>
 <blockquote>
     <ul>
-        <li>without intent:<br/>
-            en: <i>x prime</i><br/>
+        <li>without the <code>intent</code> attributes, assuming the <code>:common</code> default reading:<br/>
+            en: <i>x to the prime</i><br/>
         </li>
         <li>with intent:<br/>
             all languages: <i>хикс прим</i>
@@ -849,7 +849,7 @@ to produce a reading <i>x begin superscript n end superscript</i>.</p>
   &lt;mo arg="script">&#x2032;&lt;/mo>
 &lt;/msup>
 </pre>
-<blockquote><ul><li>without intent:<br/>
+<blockquote><ul><li>without the <code>intent</code> attribute, assuming the <code>:common</code> default reading:<br/>
     en: <i>x prime</i></li>
     <li>with intent:<br/>
         en: <i>x prime</i>
@@ -876,7 +876,7 @@ to produce a reading <i>x begin superscript n end superscript</i>.</p>
 
 <blockquote>
     <ul>
-        <li>without intent:<br/>
+        <li>without the <code>intent</code> attributes, assuming the <code>:common</code> default reading:<br/>
             en: <i>z with bar above  is not  Z with bar above</i>
         </li>
         <li>with intent:<br/>
@@ -899,7 +899,7 @@ the following example</p>
 <p>will still produce the expected reading:</p>
 <blockquote>
     <ul>
-        <li>without intent:<br/>
+        <li>without the <code>intent</code> attributes, assuming the <code>:common</code> default reading:<br/>
             en: <i>B begin subscript 2 end subscript</i>
         </li>
         <li>with intent:<br/>
@@ -934,7 +934,7 @@ the following example</p>
                <ul>
                    <li>without the <code class="attribute">:literal</code> property:<br/>
                        fr: <i>k parmi n s'écrit en anglais, généralement, k parmi n</i></li>
-                   <li>with the <code class="attribute">:literal</code> property or without intent:<br/>
+                   <li>with the <code class="attribute">:literal</code> property or without the <code>intent</code> attribute:<br/>
                        fr: <i>C indice k et exposant n s'écrit en anglais, généralement ouvrir la parenthèse tableau à deux entrées verticales n, k fermer la parenthèse</i>
                    </li>
 
@@ -945,8 +945,8 @@ the following example</p>
 
        <p>Similarly, the same concepts are written differently in different languages
            although their <code class="attribute">intent</code> and <code class="attribute">arg</code>
-       attributes are the same:</p>
-<p>For example half-open intervals in three languages</p>
+       attributes are the same. The below example describes the half-open intervals in three languages
+           with their audio-rendering using the <code>intent</code> attributes:</p>
 
 <div class="example mathml mmlcore"><pre>
 &lt;mrow xml:lang="de"&gt;
@@ -963,7 +963,7 @@ the following example</p>
 
            <blockquote>
              <ul>
-	       <li>de: Auf Deutsch:, das Intervall minus unendlich bis 0, einschließlich 0</li>
+	       <li>de: Auf Deutsch: Das Intervall minus unendlich bis 0, einschließlich 0</li>
 	     </ul>
 	   </blockquote>
            
