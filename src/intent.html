@@ -781,23 +781,13 @@ to produce a reading such as <i>x begin superscript n end superscript</i>.</p>
 &lt;/msup>
 </pre>
 <blockquote><ul><li>without the <code>intent</code> attribute, assuming the <code>:common</code> default reading:<br/>
-    en: <i>f to the prime</i></li>
+    en: <i>f prime</i></li>
     <li>with intent:<br/>
         en: <i>derivative of f</i>
     </li>
 </ul>
 </blockquote>
 </div>
-<!--  Commented out by Paul L, this is not introduced and the reading is the same with and without intent!
-<div class="example mathml mmlcore">
-<pre>
-&lt;msup intent="x-prime">
-  &lt;mi>x&lt;/mi>
-  &lt;mo>&#x2032;&lt;/mo>
-&lt;/msup>
-</pre>
-<blockquote>all languages: x prime</blockquote>
-</div> -->
 
 <p>Custom accessible descriptions, such as author-preferred variable or operator names, can also be annotated compositionally, via the underscore function.</p>
 <p>The above notation could instead intend the custom name "x-new", which we can mark with a single literal `intent="_x-new"`, or as a compound narration of two arguments:</p>
@@ -811,7 +801,7 @@ to produce a reading such as <i>x begin superscript n end superscript</i>.</p>
 <blockquote>
     <ul>
         <li>without the <code>intent</code> attributes, assuming the <code>:common</code> default reading:<br/>
-            en: <i>x to the prime</i>
+            en: <i>x prime</i>
         </li>
         <li>with intent:<br/>
             all languages: <i>x new</i>
@@ -832,7 +822,7 @@ to produce a reading such as <i>x begin superscript n end superscript</i>.</p>
 <blockquote>
     <ul>
         <li>without the <code>intent</code> attributes, assuming the <code>:common</code> default reading:<br/>
-            en: <i>x to the prime</i><br/>
+            en: <i>x prime</i><br/>
         </li>
         <li>with intent:<br/>
             all languages: <i>хикс прим</i>
@@ -877,7 +867,7 @@ to produce a reading such as <i>x begin superscript n end superscript</i>.</p>
 <blockquote>
     <ul>
         <li>without the <code>intent</code> attributes, assuming the <code>:common</code> default reading:<br/>
-            en: <i>z with bar above  is not  Z with bar above</i>
+            en: <i>z bar is not  Z bar</i>
         </li>
         <li>with intent:<br/>
             en: <i>conjugate of z is not  mean of Z</i>
@@ -983,7 +973,7 @@ the following example</p>
 </pre>
            <blockquote>
              <ul>
-	       <li>en: In English:  the interval from inegative nfinity to 0, including 0</li>
+	       <li>en: In English:  the interval from negative infinity to 0, including 0</li>
 	     </ul>
 	   </blockquote>
 </div>
