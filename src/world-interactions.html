@@ -1215,16 +1215,18 @@
   an expression.
   Expressions dependent on CSS for meaning will not be
   portable to non-CSS environments such as computer algebra systems.  By
-  using the logical values of the new MathML 3.0 mathematics style attributes
+  using the logical values of the MathML attributes
   as selectors for CSS rules, it can be assured that style information
   necessary to the sense of an expression is encoded directly in the
   MathML.</p>
 
-  <p>MathML 3.0 does not specify how a user agent should process style
+  <p>MathML 4 does not specify how a user agent should process style
   information, because there are many non-CSS MathML environments, and
   because different user agents and renderers have widely varying
-  degrees of access to CSS information.</p>
-
+  degrees of access to CSS information.  Note however, that MathML-Core
+  does specify layout in terms of CSS, so the behavior of CSS style information
+  in MathML systems based on MathML-Core is well defined and should be portable
+  between such systems.</p>
   <section>
    <h4 id="world_processing_order">Order of processing attributes versus style sheets</h4>
 
