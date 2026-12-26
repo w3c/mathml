@@ -12,9 +12,9 @@ specification has the unprecedented potential to enable content
 authors and developers to incorporate mathematical expressions on the
 web in such a way that the underlying structural and semantic
 information can be exposed to other technologies. Enabling this
-information exposure is foundational for accessibility, as well as
-providing a path for making digital mathematics content machine
-readable, searchable and reusable</p>
+information exposure is foundational for accessibility and also
+provides a path for making digital mathematics content machine
+readable, searchable and reusable.</p>
 
 <p>The internationally accepted standards and underpinning principles
 for creating accessible digital content on the web can be found in the
@@ -32,15 +32,15 @@ guidelines to digital content containing MathML.</p>
 ensure that digital mathematics content meets the accessibility
 requirements already widely used around the world for web content. In
 addition, ensuring that digital mathematics materials are accessible
-will expand the readership of such content to both readers with and
+will expand the readership of such content to readers both with and
 without disabilities.</p>
 
 <p>Additional guidance on best practices will be developed over time
-and published as a separate Note. Placing these in Notes allows them to adapt and
-evolve independent of the MathML specification, since accessibility
+and published as a separate Note. Placing this guidance in Notes allows it to adapt and
+evolve independently of the MathML specification, since accessibility
 practices often need more frequent updating. The Notes are also
 intended for use with past, present, and future versions of MathML, in
-addition to considerations for both the MathML-Core and the full
+addition to considerations for both MathML-Core and the full
 MathML specification. The approach of a separate document ensures that
 the evolution of MathML does not lock accessibility best practices in
 time, and allows content authors to apply the most recent
@@ -50,10 +50,10 @@ accessibility practices.</p>
  <section>
   <h3 id="acc_benefits">Accessibility benefits of using MathML</h3>
 
-<p>Many of the advances of mathematics in the modern world (i.e.,
+<p>Many of the advances in mathematics in the modern world (i.e.,
 since the late Renaissance) were arguably aided by the development of
-early symbolic notation which continues to be evolved in our present
-day. While simple literacy text can be used to state underlying
+early symbolic notation which continues to evolve
+today. While simple literary text can be used to state underlying
 mathematical concepts, symbolic notation provides a succinct method of
 representing abstract mathematical constructs in a portable manner
 which can be more easily consumed, manipulated and understood by
@@ -71,12 +71,12 @@ the very first version of the Web Content Accessibility Guidelines
 MathML as a suggested technique to comply with Checkpoint 3.1, "When
 an appropriate markup language exists, use markup rather than images
 to convey information," by including the example technique to "use
-MathML to mark up mathematical equations..." It is also worth noting,
-that under the discussion of WCAG 1.0 Guideline 3, "Use markup and
-style sheets and do so properly," that the editors have included the
+MathML to mark up mathematical equations..." It is also worth noting
+that, under the discussion of WCAG 1.0 Guideline 3, "Use markup and
+style sheets and do so properly," the editors have included the
 admonition that "content developers must not sacrifice appropriate
 markup because a certain browser or assistive technology does not
-process it correctly." Now some 20 years after the publication of the
+process it correctly." Now, more than 25 years after the publication of the
 original WCAG recommendation, we still struggle with the fact that
 many content developers have been slow to adopt MathML due to those
 very reasons. However, with the publication of MathML 4.0, the
@@ -87,7 +87,7 @@ widespread mathematics accessibility on the web.</p>
 wide array of accessibility use cases. We discuss these below.</p>
 
 <p>Auditory output. Technological means of providing dynamic
-text-to-speech output for mathematical expressions precedes the
+text-to-speech output for mathematical expressions precede the
 origins of MathML, and this use case has had an impact on shaping the
 MathML specification from the beginning. Beyond simply generating
 spoken text strings, the use of audio cues such as changes in spoken
@@ -95,14 +95,14 @@ pitch to help provide an auditory analog of two-dimensional visual
 structure has been found useful. Other audio applications have
 included other types of audio cues such as binaural spatialization,
 earcons, and spearcons to help disambiguate mathematical expressions
-rendered by synthetic speech. MathML provides a level of robust
+rendered by synthetic speech. MathML provides a robust level of
 information about the structure and syntax of mathematical expressions
 to enable these techniques. It is also important to note that the
 ability to create extensive sets of automated speech rules used by
-MathML-aware TTS tools provide for virtually infinite portability of
-math speech to the various human spoken languages (e.g.,
+MathML-aware TTS tools provides for virtually infinite portability of
+math speech to the various human spoken languages (i.e.,
 internationalization), as well as different styles of spoken math
-(e.g., ClearSpeak, MathSpeak, SimpleSpeak, etc.). In the future, this
+(e.g., ClearSpeak, MathSpeak, and SimpleSpeak). In the future, this
 could provide even more types of speech rules, such as when an
 educational assessment needs to apply a more restrictive reading so as
 not to invalidate the testing construct, or when instructional content
@@ -116,7 +116,7 @@ cognitively taxing experience except for the most basic expressions. And
 for a deafblind user, auditory renderings are completely
 inaccessible. Several math braille codes are in common use globally,
 such as the Nemeth braille code, UEB Technical, German braille
-mathematics code, French braille mathematics code, etc. Dynamic
+mathematics code, and French braille mathematics code. Dynamic
 mathematics braille translators such as Liblouis support translation
 of MathML content on webpages for individuals who access the web via a
 refreshable braille display. Thus, using MathML is essential for
@@ -133,19 +133,19 @@ visually reading without TTS, visual highlighting within expressions
 as one navigates a web page using caret browsing can be a useful
 accessibility feature which MathML can potentially support.</p>
 
-<p>For individuals who are deaf or hard of hearing but are unable to
+<p>For individuals who are deaf or hard of hearing and are unable to
 use braille, mathematical equations rendered in MathML can potentially
 be turned into visually displayed text. Since research has shown that,
-especially among school-age children with reading impairments, the
-ability to understand symbolic notation occurring in mathematical
-expression is much more difficult than reading literary text, enabling
+especially among school-age children with reading impairments,
+understanding symbolic notation occurring in mathematical
+expressions is much more difficult than reading literary text, enabling
 this capability could be a useful access technique for this
 population.</p>
 
 <p>Another potential accessibility scaffold which MathML could provide
 for individuals who are deaf or hard of hearing would be the ability
 to provide input to automated signing avatars. Signing
-avatar technology has already been used to present elementary level
+avatar technology has already been used to present elementary-level
 mathematics in American Sign Language [[?MathSigner]]. Sign
 languages vary by country (and sometimes locality) and are not simply
 "word to sign" translations, as sign language has its own grammar, so
@@ -161,7 +161,7 @@ implications of the underlying mathematical expressions. This is
 helpful for all people, but can be especially impactful for those with
 cognitive or learning impairments. Some dynamic graphing utilities
 (e.g., Desmos and MathTrax) have extended this concept beyond a simple
-visual line trace, to auditory tracing (e.g., tones which rise and
+visual line trace to auditory tracing (e.g., tones which rise and
 fall in pitch to provide an audio construct of the visual trace) as
 well as a dynamically generated text description of the visual
 graph. Using MathML in digital content will provide the potential for
@@ -192,8 +192,8 @@ contain accessibility-related information for most MathML
 elements. Browsers should ensure the accessibility tree generated from
 the DOM tree retains this information so that Accessibility APIs can
 provide a representation that can be understood by assistive
-technologies. However, in compliance with the W3C User Agent
-Accessibility Guidelines Success Criterion 4.1.4, "If the user agent
+technologies. However, the W3C User Agent
+Accessibility Guidelines Success Criterion 4.1.4 states, "If the user agent
 accessibility API does not provide sufficient information to one or
 more platform accessibility services, then Document Object Models
 (DOM), must be made programmatically available to assistive
@@ -205,7 +205,7 @@ user agents can expose math nodes for keyboard navigation within
 expressions. This can support important user needs such as the ability
 to visually highlight elements of an expression and/or speak
 individual elements as one navigates with arrow keys. This can further
-support other forms of synchronous navigation, such as individuals
+support other forms of synchronous navigation, such as that of individuals
 using refreshable braille displays along with synthetic speech.</p>
 <p>While it is common practice for the accessibility tree to ignore
 most DOM node elements that are primarily used for visual display
@@ -217,7 +217,7 @@ element from the accessibility tree will impact the ability to
 generate a valid math braille representation of expressions on a
 braille display. Further, when color is expressed in MathML with the
 <code class="attribute">mathcolor</code> and <code
-class="attribute">mathbackground</code> attributes, these elements
+class="attribute">mathbackground</code> attributes, these attributes
 need to be included if they are used to express meaning.</p> <p>The
 <code class="attribute">alttext</code> attribute can be used to
 override standard speech rule processing (e.g., as is often done in
@@ -234,7 +234,7 @@ navigate through an expression.</p>
 
 <p>An early draft of [[[MathML-AAM]]] is
 available. This specification is intended for user agent developers
-responsible for MathML accessibility in their product. The goal of
+responsible for MathML accessibility in their products. The goal of
 this specification is to maximize the accessibility of MathML content
 by ensuring each assistive technology receives MathML content with the
 roles, states, and properties it expects. The placing of ARIA labels
@@ -266,7 +266,7 @@ qualities unique to digital content containing MathML.</p>
 <p>It is important that MathML be used for marking up all mathematics
 and linear chemical equation content. This precludes simply using
 ASCII characters or expression images in HTML (even if alt text is
-used). Even a single letter variable ideally should be marked up in
+used). Even a single-letter variable ideally should be marked up in
 MathML because it represents a mathematical expression. This way,
 audio, braille and visual renderings of the variable will be
 consistent throughout the page.</p>
@@ -279,7 +279,7 @@ consistent throughout the page.</p>
 <p>MathML's <code>intent</code> and <code>arg</code> attributes have
 been developed to reduce notational ambiguity which cannot be reliably
 resolved by assistive technology. This also includes blanks and units,
-which are covered by the Intent attribute.</p>
+which are covered by the <code>intent</code> attribute.</p>
    </section>
 
   </section>
@@ -326,8 +326,8 @@ whole number and its fraction.</p>
 
 <p>It is good practice to group sub-expressions as they would be
 interpreted mathematically. Properly grouping sub-expressions using
-<code class="element">&lt;mrow&gt;</code> can improve display by affecting spacing, allows for more
-intelligent linebreaking and indentation, it can simplify semantic
+<code class="element">&lt;mrow&gt;</code> can improve display by affecting spacing, allow for more
+intelligent linebreaking and indentation, and simplify semantic
 interpretation of presentation elements by screen readers and
 text-to-speech applications.</p>
 
@@ -374,7 +374,7 @@ class="element">&lt;mtable&gt;</code>.</p>
 visualized by underlined spaces, empty circles, squares, or other
 symbols. To indicate a blank, use the <code>intent</code> and <code>arg</code> attributes.</p>
 
-<p>In an interactive electronic environment where the user should fill
+<p>In an interactive electronic environment where the user should fill in
 the blank on the displayed page, JavaScript would typically be used to
 invoke an editor when the blank is clicked on. To facilitate this, an
 <code class="attribute">id</code> should be added to the element to identify it for editing and
@@ -390,21 +390,21 @@ interaction desired, along with the specific JavaScript being used.</p>
 which complements HTML functionality with lists and tables. In
 practice, it is not always clear which structural elements should be
 used. Ideally, a table (either HTML <code class="element">&lt;table&gt;</code> or MathML
-<code class="element">&lt;mtable&gt;</code>) should be used when information between aligned rows
-or columns are semantically related. In other cases, such as ordinary
+<code class="element">&lt;mtable&gt;</code>) should be used when information in aligned rows
+or columns is semantically related. In other cases, such as ordinary
 problem numbering or information presented in an ordered sequence, an
 HTML ordered list <code class="element">&lt;ol&gt;</code> is more appropriate.</p>
 
 <p>Choosing between <code class="element">&lt;table&gt;</code> and <code class="element">&lt;mtable&gt;</code> may require some
-forethought in how best to meet the usability needs of the intended
+forethought about how best to meet the usability needs of the intended
 audience and purpose of the table content. HTML structural elements
 are advantageous because screen readers provide more robust table
 navigation, whereas the user may only &quot;enter&quot; or
 &quot;exit&quot; an <code class="element">&lt;mtable&gt;</code> in a MathML island. However, the
 <code class="element">&lt;mtable&gt;</code> element is useful because it can be tweaked easily for
 visual alignment without creating new table cells, which can improve
-reading flow for the user. However, <code class="element">&lt;mtable&gt;</code> should still be
-used for matrices and other table-like math layouts.</p>
+reading flow for the user. Matrices and other table-like math layouts
+should still use <code class="element">&lt;mtable&gt;</code>.</p>
 
    </section>
 
@@ -416,7 +416,7 @@ written form of math symbols. For example, the multiplication sign
 &#xd7; might be written as <q>times</q> or <q>multiplied
 by</q>. Because <q>times</q> and <q>multiplied by</q> are ordinary
 words, speech engines will not have an issue reading them.  However,
-in some cases, there may be a use-case for including these terms in
+there may be a use case for including these terms in
 MathML. For instance, the word <q>times</q> in <q>x = 2 times a</q>
 could be marked up as an operator by means of
 &lt;mo&gt;times&lt;/mo&gt;.</p>
@@ -430,8 +430,8 @@ could be marked up as an operator by means of
 <p>It is sometimes beneficial to a reader to have additional, auxiliary information for a given
    mathematical construct. This is particularly the case in educational materials where
    newly introduced syntax benefits from repeated reinforcement. Such information is often
-   too verbose for more familiar readers, indeed even to the same person after their first reading.
-   Hence, common AT behavior has been to only vocalize an
+   too verbose for more familiar readers, indeed even for the same person after their first reading.
+   Hence, common assistive technology behavior has been to only vocalize an
    <a href="https://www.w3.org/TR/accname-1.2/#dfn-accessible-description">accessible description</a>
    on user request, omitting it by default.</p>
 <p>It is appropriate to provide such descriptions using the ARIA 1.3 attribute 
@@ -456,7 +456,7 @@ could be marked up as an operator by means of
   as appropriate.
 </p>
 <p> To ensure equal access, when <code class="attribute">aria-description</code>
-  or <code class="attribute">intent</code> are used,
+  or <code class="attribute">intent</code> is used,
   useful descriptions should also be made visible on the page.
   A common affordance to achieve that is interactively displaying
   a tooltip containing the description.
