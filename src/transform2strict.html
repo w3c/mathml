@@ -361,7 +361,7 @@
            &lt;apply&gt;&lt;csymbol cd="calculus1"&gt;diff&lt;/csymbol&gt;
              &lt;bind&gt;&lt;csymbol cd="fns1"&gt;lambda&lt;/csymbol&gt;
                &lt;bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;
-               &lt;ci&gt;E&lt;/ci&gt;
+               &lt;ci&gt;expression-in-x&lt;/ci&gt;
              &lt;/bind&gt;
            &lt;/apply&gt;
            &lt;ci&gt;x&lt;/ci&gt;
@@ -441,7 +441,7 @@
       <div class="example mathml mml4c">
        <pre>
          &lt;apply&gt;&lt;diff/&gt;
-           &lt;bvar&gt;&lt;degree&gt;&lt;cn&gt;2&lt;/cn&gt;&lt;/degree&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;
+           &lt;bvar&gt;&lt;degree&gt;&lt;cn type="integer"&gt;2&lt;/cn&gt;&lt;/degree&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;
            &lt;apply&gt;&lt;sin/&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/apply&gt;
          &lt;/apply&gt;
        </pre>
@@ -453,7 +453,7 @@
        <pre>
          &lt;apply&gt;
            &lt;apply&gt;&lt;csymbol cd="calculus1"&gt;nthdiff&lt;/csymbol&gt;
-             &lt;cn&gt;2&lt;/cn&gt;
+             &lt;cn type="integer"&gt;2&lt;/cn&gt;
              &lt;bind&gt;&lt;csymbol cd="fns1"&gt;lambda&lt;/csymbol&gt;
                &lt;bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;
                &lt;apply&gt;&lt;csymbol cd="transc1"&gt;sin&lt;/csymbol&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/apply&gt;
@@ -567,9 +567,9 @@
                  &lt;/apply&gt;
                &lt;/apply&gt;
              &lt;/bind&gt;
-             &lt;ci&gt;x&lt;/ci&gt;
-             &lt;ci&gt;y&lt;/ci&gt;
            &lt;/apply&gt;
+           &lt;ci&gt;x&lt;/ci&gt;
+           &lt;ci&gt;y&lt;/ci&gt;
          &lt;/apply&gt;
        </pre>
       </div>
@@ -662,7 +662,7 @@
            &lt;apply&gt;&lt;csymbol cd="calculus1"&gt;int&lt;/csymbol&gt;
              &lt;bind&gt;&lt;csymbol cd="fns1"&gt;lambda&lt;/csymbol&gt;
                &lt;bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;
-               &lt;apply&gt;&lt;cos/&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/apply&gt;
+               &lt;apply&gt;&lt;csymbol cd="transc1"&gt;cos&lt;/csymbol&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/apply&gt;
              &lt;/bind&gt;
            &lt;/apply&gt;
            &lt;ci&gt;x&lt;/ci&gt;
@@ -820,25 +820,29 @@
        <pre>
          &lt;apply&gt;&lt;csymbol cd="calculus1"&gt;defint&lt;/csymbol&gt;
            &lt;apply&gt;&lt;csymbol cd="set1"&gt;suchthat&lt;/csymbol&gt;
-             &lt;apply&gt;&lt;csymbol cd="set1"&gt;cartesianproduct&lt;/csymbol&gt;
+             &lt;apply&gt;&lt;csymbol cd="set1"&gt;cartesian_product&lt;/csymbol&gt;
                &lt;csymbol cd="setname1"&gt;R&lt;/csymbol&gt;
                &lt;csymbol cd="setname1"&gt;R&lt;/csymbol&gt;
              &lt;/apply&gt;
-             &lt;apply&gt;&lt;csymbol cd="logic1"&gt;and&lt;/csymbol&gt;
-               &lt;apply&gt;&lt;csymbol cd="arith1"&gt;leq&lt;/csymbol&gt;&lt;cn&gt;0&lt;/cn&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/apply&gt;
-               &lt;apply&gt;&lt;csymbol cd="arith1"&gt;leq&lt;/csymbol&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;cn&gt;1&lt;/cn&gt;&lt;/apply&gt;
-               &lt;apply&gt;&lt;csymbol cd="arith1"&gt;leq&lt;/csymbol&gt;&lt;cn&gt;0&lt;/cn&gt;&lt;ci&gt;y&lt;/ci&gt;&lt;/apply&gt;
-               &lt;apply&gt;&lt;csymbol cd="arith1"&gt;leq&lt;/csymbol&gt;&lt;ci&gt;y&lt;/ci&gt;&lt;cn&gt;1&lt;/cn&gt;&lt;/apply&gt;
-             &lt;/apply&gt;
-             &lt;bind&gt;&lt;csymbol cd="fns11"&gt;lambda&lt;/csymbol&gt;
+             &lt;bind&gt;&lt;csymbol cd="fns1"&gt;lambda&lt;/csymbol&gt;
                &lt;bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;
                &lt;bvar&gt;&lt;ci&gt;y&lt;/ci&gt;&lt;/bvar&gt;
-               &lt;apply&gt;&lt;csymbol cd="arith1"&gt;times&lt;/csymbol&gt;
-                 &lt;apply&gt;&lt;csymbol cd="arith1"&gt;power&lt;/csymbol&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;cn&gt;2&lt;/cn&gt;&lt;/apply&gt;
-                 &lt;apply&gt;&lt;csymbol cd="arith1"&gt;power&lt;/csymbol&gt;&lt;ci&gt;y&lt;/ci&gt;&lt;cn&gt;3&lt;/cn&gt;&lt;/apply&gt;
+               &lt;apply&gt;&lt;csymbol cd="logic1"&gt;and&lt;/csymbol&gt;
+                 &lt;apply&gt;&lt;csymbol cd="relation1"&gt;leq&lt;/csymbol&gt;&lt;cn type="real"&gt;0&lt;/cn&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/apply&gt;
+                 &lt;apply&gt;&lt;csymbol cd="relation1"&gt;leq&lt;/csymbol&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;cn type="real"&gt;1&lt;/cn&gt;&lt;/apply&gt;
+                 &lt;apply&gt;&lt;csymbol cd="relation1"&gt;leq&lt;/csymbol&gt;&lt;cn type="real"&gt;0&lt;/cn&gt;&lt;ci&gt;y&lt;/ci&gt;&lt;/apply&gt;
+                 &lt;apply&gt;&lt;csymbol cd="relation1"&gt;leq&lt;/csymbol&gt;&lt;ci&gt;y&lt;/ci&gt;&lt;cn type="real"&gt;1&lt;/cn&gt;&lt;/apply&gt;
                &lt;/apply&gt;
              &lt;/bind&gt;
            &lt;/apply&gt;
+           &lt;bind&gt;&lt;csymbol cd="fns1"&gt;lambda&lt;/csymbol&gt;
+             &lt;bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;
+             &lt;bvar&gt;&lt;ci&gt;y&lt;/ci&gt;&lt;/bvar&gt;
+             &lt;apply&gt;&lt;csymbol cd="arith1"&gt;times&lt;/csymbol&gt;
+               &lt;apply&gt;&lt;csymbol cd="arith1"&gt;power&lt;/csymbol&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;cn type="real"&gt;2&lt;/cn&gt;&lt;/apply&gt;
+               &lt;apply&gt;&lt;csymbol cd="arith1"&gt;power&lt;/csymbol&gt;&lt;ci&gt;y&lt;/ci&gt;&lt;cn type="real"&gt;3&lt;/cn&gt;&lt;/apply&gt;
+             &lt;/apply&gt;
+           &lt;/bind&gt;
          &lt;/apply&gt;
        </pre>
       </div>
@@ -1053,7 +1057,7 @@
        <pre>
          &lt;apply&gt;&lt;csymbol cd="arith1"&gt;root&lt;/csymbol&gt;
            &lt;ci&gt;a&lt;/ci&gt;
-           &lt;cn type="integer"&gt;n&lt;/cn&gt;
+           &lt;ci type="integer"&gt;n&lt;/ci&gt;
          &lt;/apply&gt;
        </pre>
       </div>
@@ -1843,7 +1847,7 @@
        <div class="example mathml mml4c">
 	<pre>
    &lt;apply&gt;&lt;csymbol cd="fns2"&gt;predicate_on_list&lt;/csymbol&gt;
-     &lt;csymbol cd="reln1"&gt;lt&lt;/csymbol&gt;
+     &lt;csymbol cd="relation1"&gt;lt&lt;/csymbol&gt;
      &lt;apply&gt;&lt;csymbol cd="list1"&gt;list&lt;/csymbol&gt;
        &lt;ci&gt;a&lt;/ci&gt;&lt;ci&gt;b&lt;/ci&gt;&lt;ci&gt;c&lt;/ci&gt;&lt;ci&gt;d&lt;/ci&gt;
      &lt;/apply&gt;
@@ -1876,13 +1880,13 @@
        <div class="example mathml mml4c">
 	<pre>
    &lt;apply&gt;&lt;csymbol cd="fns2"&gt;predicate_on_list&lt;/csymbol&gt;
-     &lt;csymbol cd="reln1"&gt;lt&lt;/csymbol&gt;
+     &lt;csymbol cd="relation1"&gt;lt&lt;/csymbol&gt;
      &lt;apply&gt;&lt;csymbol cd="list1"&gt;map&lt;/csymbol&gt;
-       &lt;ci&gt;R&lt;/ci&gt;
        &lt;bind&gt;&lt;csymbol cd="fns1"&gt;lambda&lt;/csymbol&gt;
          &lt;bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;
          &lt;ci&gt;expression-in-x&lt;/ci&gt;
        &lt;/bind&gt;
+       &lt;ci&gt;R&lt;/ci&gt;
      &lt;/apply&gt;
    &lt;/apply&gt;
 	</pre>
