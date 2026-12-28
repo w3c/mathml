@@ -30,7 +30,7 @@
    defines <a href="#contm_structure_extended">a full collection of elements</a>
    to support common mathematical idioms.  Strict Content Markup encodes general
    expression trees in a semantically rigorous way, while the full set of
-   Content MathML elements provides backward-compatibility with previous
+   Content MathML elements provides backward compatibility with previous
    versions of Content Markup.  The correspondence between full Content Markup
    and Strict Content Markup is defined in <a href="#contm_p2s"></a>, which
    details an algorithm to translate arbitrary Content Markup into Strict
@@ -134,9 +134,9 @@
     <a class="intref" href="#contm_bvar"><code class="element">bvar</code></a>
     element.</p>
 
-    <p>In Strict Content markup, the only way to perform variable binding
+    <p>In Strict Content Markup, the only way to perform variable binding
     is to use the <code class="element">bind</code> element.  In non-Strict
-    Content markup, other markup elements are provided that more closely
+    Content Markup, other markup elements are provided that more closely
     resemble well-known idiomatic notations, such as <q>limit</q>-style
     notations for sums and integrals.  These constructs may implicitly
     bind variables, such as the variable of integration, or the index variable
@@ -189,7 +189,7 @@
     terms of a Strict Content MathML expression.  In some cases, it gives a
     specific strict interpretation to an expression whose meaning was not
     sufficiently specified in MathML 2.  The goal of this algorithm is to
-    be faithful to natural mathematical intuitions, however, some edge cases
+    be faithful to natural mathematical intuitions; however, some edge cases
     may remain where the specific interpretation given by the algorithm may
     be inconsistent with earlier expectations.</p>
 
@@ -328,28 +328,28 @@
 
     <li>
      <p>basic expressions, i.e.  <a class="intref" href="#contm_cn">Numbers</a>, <a class="intref" href="#contm_cs">string literals</a>, <a class="intref" href="#contm_cbytes">encoded
-     bytes</a>, <a class="intref" href="#contm_csymbol">Symbols</a>, and <a class="intref" href="#contm_ci">Identifiers</a>.</p>
+     bytes</a>, <a class="intref" href="#contm_csymbol">Symbols</a>, and <a class="intref" href="#contm_ci">Identifiers</a>;</p>
     </li>
 
     <li>
      <p>derived expressions, i.e.
      <a class="intref" href="#contm_apply">function applications</a> and
-     <a class="intref" href="#contm_binding">binding expressions</a>, and </p>
+     <a class="intref" href="#contm_binding">binding expressions</a>;</p>
     </li>
 
     <li>
-     <p><a class="intref" href="#contm_semantics">semantic annotations</a></p>
+     <p><a class="intref" href="#contm_semantics">semantic annotations</a>; and</p>
     </li>
 
     <li>
-     <p><a class="intref" href="#contm_cerror">error markup</a></p>
+     <p><a class="intref" href="#contm_cerror">error markup</a>.</p>
     </li>
    </ul>
    <p>
     Full Content MathML allows further elements presented in
-    <a href="#contm_structure_extended"></a> and <a href="#contm_structure_extended"></a>, and allows a richer
+    <a href="#contm_structure_extended"></a>, and allows a richer
     content model presented in this section. Differences in Strict and non-Strict
-   usage of are highlighted in the sections discussing each of the Strict element below.</p>
+   usage are highlighted in the sections discussing each of the Strict elements below.</p>
 
    <section>
     <h4 id="contm_cn_sec">Numbers <dfn id="contm_cn"><code class="defn starttag">&lt;cn&gt;</code></dfn></h4>
@@ -484,9 +484,9 @@
       <dd>
 
        <p>This type is used to directly represent the 64 bits of an
-       IEEE 754 double-precision floating point number as a 16 digit
+       IEEE 754 double-precision floating point number as a 16-digit
        hexadecimal number.  Thus the number represents mantissa, exponent, and sign
-       from lowest to highest bits using a least significant byte ordering.
+       in network byte order (most significant byte first).
        This   consists of a string of 16 digits 0-9, A-F.
        The following example
        represents a NaN value. Note that certain IEEE doubles, such as the
@@ -497,7 +497,7 @@
 
         <div class="example mathml mml4c">
          <pre>
-           &lt;cn type="hexdouble"&gt;7F800000&lt;/cn&gt;
+           &lt;cn type="hexdouble"&gt;FFF8000000000000&lt;/cn&gt;
          </pre>
         </div>
 
@@ -505,7 +505,7 @@
 
         <div class="example mathml mmlcore">
          <pre>
-           &lt;mn&gt;0x7F800000&lt;/mn&gt;
+           &lt;mn&gt;0xFFF8000000000000&lt;/mn&gt;
          </pre>
         </div>
 
@@ -519,14 +519,14 @@
 
      <p>The <code class="attribute">base</code> attribute is used to specify how the content is
      to be parsed.  The attribute value is a base 10 positive integer
-     giving the value of base in which the text content of the <code class="element">cn</code>
+     giving the value of the base in which the text content of the <code class="element">cn</code>
      is to be interpreted.  The <code class="attribute">base</code> attribute should only be
      used on elements with type <code class="attributevalue">integer</code> or
-     <code class="attributevalue">real</code>.  Its use on <code class="element">cn</code> elements of other type
+     <code class="attributevalue">real</code>.  Its use on <code class="element">cn</code> elements of other types
      is deprecated.  The default value for <code class="attribute">base</code> is
      <code class="attributevalue">10</code>.</p>
 
-     <p>Additional values for the <code class="attribute">type</code> attribute element for supporting
+     <p>Additional values of the <code class="attribute">type</code> attribute support
      e-notations for real numbers, rational numbers, complex numbers and selected important
      constants. As with the <code class="attributevalue">integer</code>, <code class="attributevalue">real</code>,
      <code class="attributevalue">double</code> and <code class="attributevalue">hexdouble</code> types, each of these types
@@ -581,7 +581,7 @@
       <dd>
 
        <p>Real numbers can be represented with respect to a base
-       different than 10. If a <code class="attribute">base</code> attribute is present, then the digits are
+       different from 10. If a <code class="attribute">base</code> attribute is present, then the digits are
        interpreted as being digits computed relative to that base (in the same way as
        described for type <code class="attributevalue">integer</code>).</p>
       </dd>
@@ -597,9 +597,9 @@
 
        <p> For example, <code>&lt;cn type="e-notation"&gt;12.3&lt;sep/&gt;5&lt;/cn&gt;</code>
        represents <math class="doc" alttext="12.3 times 10^5"><mn>12.3</mn><mo>&#xD7;</mo><msup><mn>10</mn><mn>5</mn></msup></math>. The default presentation of this example is
-       12.3e5. Note that this type is primarily useful for backwards compatibility with
+       12.3e5. Note that this type is primarily useful for backward compatibility with
        MathML 2, and in most cases, it is preferable to use the <code class="attributevalue">double</code>
-       type, if the number to be represented is in the range of IEEE doubles:</p>
+       type, if the number to be represented is in the range of IEEE doubles.</p>
 
       </dd>
 
@@ -609,6 +609,10 @@
        <p>A rational number is given as two integers to be used as the numerator and
        denominator of a quotient. The numerator and denominator are
        separated by <a class="intref" href="#contm_sep"><code class="emptytag">&lt;sep/&gt;</code></a>.</p>
+
+       <p>If a <code class="attribute">base</code> attribute is present, it specifies the base used for the digit
+       encoding of both integers.  The use of <code class="attribute">base</code> with
+       <code class="attributevalue">rational</code> numbers is deprecated.</p>
 
        <div id="cn_rational_ex" class="mathml-example">
 
@@ -630,7 +634,7 @@
       <dt>complex-cartesian</dt>
       <dd>
 
-       <p>A complex cartesian number is given as two numbers specifying the real and
+       <p>A complex Cartesian number is given as two numbers specifying the real and
        imaginary parts.  The real and imaginary parts are separated
        by the <a class="intref" href="#contm_sep"><code class="emptytag">&lt;sep/&gt;</code></a> element, and each part has
        the format of a real number as described above.</p>
@@ -705,14 +709,14 @@
       <dt>constant</dt>
       <dd>
 
-       <p>If the value <code class="attribute">type</code> is <code class="attributevalue">constant</code>,
+       <p>If the value of <code class="attribute">type</code> is <code class="attributevalue">constant</code>,
        then the content should be a Unicode representation of a
        well-known constant.  Some important constants and their
        common Unicode representations are listed below.</p>
 
        <p>This <code class="element">cn</code> type is primarily for backward
        compatibility with MathML 1.0.  MathML 2.0 introduced many
-       empty elements, such as <code class="emptytag">&lt;pi/&gt;</code> to
+       empty elements, such as <code class="emptytag">&lt;pi/&gt;</code>, to
        represent constants, and using these representations or
        a Strict csymbol representation is preferred.</p>
 
@@ -720,15 +724,11 @@
      </dl>
 
      <p>In addition to the additional values of the type attribute, the
-     content of <code class="element">cn</code> element can contain (in addition to the
-     <code class="element">sep</code> element allowed in Strict Content MathML) <code class="element">mglyph</code>
+     content of the <code class="element">cn</code> element can contain (in addition to the
+     <code class="element">sep</code> element) <code class="element">mglyph</code>
      elements to refer to characters not currently available in Unicode, or
      a general presentation construct (see <a href="#presm_summary"></a>),
      which is used for rendering (see <a href="#contm_expressions"></a>).</p>
-
-     <p>If a <code class="attribute">base</code> attribute is present, it specifies the base used for the digit
-     encoding of both integers.  The use of <code class="attribute">base</code> with
-     <code class="attributevalue">rational</code> numbers is deprecated.</p>
 
     </section>
 
@@ -820,8 +820,8 @@
 
     <p>Content MathML uses the <code class="element">ci</code> element (mnemonic for <q>content
     identifier</q>) to construct a variable. Content identifiers
-    represent <q>mathematical variables</q> which have
-    properties, but no fixed value. For example, <i class="var">x</i> and <i class="var">y</i> are variables
+    represent <q>mathematical variables</q>, which have
+    properties but no fixed value. For example, <i class="var">x</i> and <i class="var">y</i> are variables
     in the expression <q><i class="var">x</i>+<i class="var">y</i></q>, and the variable
     <i class="var">x</i> would be represented as</p>
 
@@ -833,7 +833,7 @@
     definitions, and are represented by the <a class="intref" href="#contm_csymbol">csymbol</a> element.</p>
 
     <p>After white space normalization the content of a <code class="element">ci</code> element is interpreted as a
-    name that identifies it. Two variables are considered equal, if and only if their
+    name that identifies it. Two variables are considered equal if and only if their
     names
     are identical and in the same scope (see <a href="#contm_binding"></a> for a
     discussion).</p>
@@ -860,7 +860,7 @@
      <a class="omsymbol" href="https://openmath.org/cd/mathmltypes#list_type">list_type</a>,
      <a class="omsymbol" href="https://openmath.org/cd/mathmltypes#set_type">set_type</a>, and
      <a class="omsymbol" href="https://openmath.org/cd/mathmltypes#matrix_type">matrix_type</a> in the
-     <a class="omcd" href="https://openmath.org/cd/mathmltypes">mathmltypes</a> Content Dictionary: In this sense the following two expressions are considered equivalent:
+     <a class="omcd" href="https://openmath.org/cd/mathmltypes">mathmltypes</a> Content Dictionary. In this sense the following two expressions are considered equivalent:
 
      </p>
 
@@ -885,7 +885,7 @@
       an alias for <code class="attributevalue">complex-cartesian</code> and rewritten to the
       same <a class="omsymbol" href="https://openmath.org/cd/mathmltypes#complex_cartesian_type">complex_cartesian_type</a>
       symbol. It is perhaps a more natural type name for use with
-      <code class="element">ci</code> as the distinction <span>between</span> cartesian and polar form really
+      <code class="element">ci</code> as the distinction <span>between</span> Cartesian and polar form really
       <span>only</span> affects the interpretation of <span>literals</span> encoded with <code class="element">cn</code>.</p>
      </div>
     </section>
@@ -910,13 +910,13 @@
      <h5 id="contm_rendering_ci">Rendering Content Identifiers</h5>
 
      <p>If the content of a <code class="element">ci</code> element consists of Presentation MathML, that
-     presentation is used. If no such tagging is supplied then the text
+     presentation is used. If no such tagging is supplied, then the text
      content is rendered as if it were the content of an <code class="element">mi</code> element. If an
      application supports bidirectional text rendering, then the rendering follows the
-     Unicode bidirectional rendering.</p>
+     Unicode bidirectional algorithm.</p>
 
      <p>The <code class="attribute">type</code> attribute can be interpreted to
-     provide rendering information. For example in</p>
+     provide rendering information. For example, in</p>
 
      <div class="example mathml mml4c">
       <pre>&lt;ci type="vector"&gt;V&lt;/ci&gt;</pre>
@@ -983,10 +983,10 @@
     </table>
 
     <p>A <code class="element">csymbol</code> is used to refer to a specific,
-    mathematically-defined concept with an external definition. In the
+    mathematically defined concept with an external definition. In the
     expression <q><i class="var">x</i>+<i class="var">y</i></q>, the plus sign is
     a symbol since it has a specific, external definition, namely the addition function.
-    MathML 3 calls such an identifier  a
+    MathML calls such an identifier a
     <em>symbol</em>. Elementary functions and common mathematical
     operators are all examples of symbols. Note that the term
     <q>symbol</q> is used here in an abstract sense and has no
@@ -1007,11 +1007,11 @@
      been organized to develop systematic, public repositories of
      mathematical definitions.  Most notable of these, the OpenMath Society
      repository of Content Dictionaries (CDs) is extensive, open and
-     active. In MathML 3, OpenMath CDs are the preferred source of external
-     definitions. In particular, the definitions of pre-defined MathML 3
+     active. In MathML, OpenMath CDs are the preferred source of external
+     definitions. In particular, the definitions of pre-defined MathML
      operators and functions are given in terms of OpenMath CDs.</p>
 
-     <p>MathML 3 provides two mechanisms for referencing external definitions or content
+     <p>MathML provides two mechanisms for referencing external definitions or content
      dictionaries.  The first, using the <code class="attribute">cd</code> attribute, follows conventions
      established by OpenMath specifically for referencing CDs. This is the
      form required in Strict Content MathML.  The second, using the
@@ -1032,10 +1032,10 @@
      defaults, or by the <code class="attribute">cdgroup</code> attribute, which is optionally specified on the
      enclosing <code class="element">math</code> element; see <a href="#interf_toplevel_atts"></a>. In the absence
      of specific information <code>http://www.openmath.org/cd</code> is assumed as the CD base
-     for all <code class="element">csymbol</code> elements <code class="element">annotation</code>, and <code class="element">annotation-xml</code>.  This
+     for all <code class="element">csymbol</code>, <code class="element">annotation</code>, and <code class="element">annotation-xml</code> elements.  This
      is the CD base for the collection of standard CDs maintained by the OpenMath Society.</p>
 
-     <p>The <code class="attribute">cdgroup</code> specifies a URL to an OpenMath CD Group file.  For a detailed
+     <p>The <code class="attribute">cdgroup</code> attribute specifies a URL to an OpenMath CD Group file.  For a detailed
      description of the format of a CD Group file, see Section 4.4.2 (CDGroups)
      in [[OpenMath]].  Conceptually, a CD group file is a list of
      pairs consisting of a CD name, and a corresponding CD base. When a <code class="element">csymbol</code>
@@ -1065,7 +1065,7 @@
      <code class="element">mglyph</code> elements to refer to characters not currently available in Unicode, or a
      general presentation construct (see <a href="#presm_summary"></a>), which is used for
      rendering (see <a href="#contm_expressions"></a>). In this case, when
-     writing to Strict Content MathML, the csymbol should be treated as a
+     rewriting to Strict Content MathML, the csymbol should be treated as a
      <code class="element">ci</code> element, and rewritten using <a href="#contm_ci_pres">Rewrite: ci presentation mathml</a>.</p>
 
      <p>External definitions (in OpenMath CDs or elsewhere) may also be specified directly
@@ -1073,7 +1073,7 @@
      a <code class="element">csymbol</code> using the <code class="attribute">definitionURL</code> attribute.  When used to reference
      OpenMath symbol definitions, the abstract triple of (symbol name, CD name, CD base)
      is
-     mapped to a fully-qualified URI as follows:</p>
+     mapped to a fully qualified URI as follows:</p>
 
      <div class="example" >
       <pre class="nohighlight nowrap">URI = <i class="var">cdbase</i> + '/' + <i class="var">cd-name</i> + '#' + <i class="var">symbol-name</i></pre>
@@ -1093,13 +1093,13 @@
 
      <p>The resulting URI is specified as the value of the <code class="attribute">definitionURL</code> attribute.</p>
 
-     <p>This form of reference is useful for backwards compatibility with MathML2 and to
-     facilitate the use of Content MathML within URI-based frameworks (such as RDF [[?RDF]] in the Semantic Web.  Another benefit is
+     <p>This form of reference is useful for backward compatibility with MathML 2 and to
+     facilitate the use of Content MathML within URI-based frameworks (such as RDF [[?RDF]] in the Semantic Web).  Another benefit is
      that the symbol name in the CD does not need to correspond to the content of the
      <code class="element">csymbol</code> element.  However, in general, this method results in much longer MathML
      instances.  Also, in situations where CDs are under development, the use of a CD Group
      file allows the locations of CDs to change without a change to the markup.  A third
-     drawback to <code class="attribute">definitionURL</code> is that unlike the <code class="attribute">cd</code> attribute, it is not
+     drawback to <code class="attribute">definitionURL</code> is that, unlike the <code class="attribute">cd</code> attribute, it is not
      limited to referencing symbol definitions in OpenMath content dictionaries.  Hence,
      it is
      not in general possible for a user agent to automatically determine the proper
@@ -1117,10 +1117,10 @@
      <h5 id="contm_rendering_csymbol">Rendering Symbols</h5>
 
      <p>If the content of a <code class="element">csymbol</code> element is tagged using presentation tags,
-     that presentation is used. If no such tagging is supplied then the text
+     that presentation is used. If no such tagging is supplied, then the text
      content is rendered as if it were the content of an <code class="element">mi</code> element. In
-     particular if an application supports bidirectional text rendering, then the
-     rendering follows the Unicode bidirectional rendering.</p>
+     particular, if an application supports bidirectional text rendering, then the
+     rendering follows the Unicode bidirectional algorithm.</p>
     </section>
    </section>
 
@@ -1176,7 +1176,7 @@
 
     <p>The content of cs is text; no
     Presentation MathML constructs are allowed even when used in
-    non-strict markup. Specifically, <code class="element">cs</code> may not contain
+    non-Strict markup. Specifically, <code class="element">cs</code> may not contain
     <code class="element">mglyph</code> elements, and the content does not undergo white space
     normalization.</p>
 
@@ -1309,7 +1309,7 @@
       </pre>
      </div>
      <p>Note that MathML also allows applications without operands, e.g. to represent functions
-     like <code>random()</code>, or  <code>current-date()</code>.</p>
+     like <code>random()</code> or <code>current-date()</code>.</p>
 
      <p>Mathematical expressions involving a mixture of operations result in nested
      occurrences of <code class="element">apply</code>. For example, <i class="var">a</i> <i class="var">x</i> + <i class="var">b</i>
@@ -1332,7 +1332,7 @@
      operator precedence in order to parse expressions correctly. The
      <code class="element">apply</code> tags provide the proper grouping for the re-use
      of the expressions within other constructs. Any expression
-     enclosed by an <code class="element">apply</code> element is well-defined, coherent
+     enclosed by an <code class="element">apply</code> element is a well-defined, coherent
      object whose interpretation does not depend on the surrounding
      context.  This is in sharp contrast to presentation markup,
      where the same expression may have very different meanings in
@@ -1382,7 +1382,7 @@
      may be simple identifiers or more complicated expressions.</p>
 
      <p>The <code class="element">apply</code> element is conceptually necessary in order to distinguish
-     between a function or operator, and an instance of its use. The expression
+     between a function or operator and an instance of its use. The expression
      constructed by applying a function to 0 or more arguments is always an element from
      the codomain of the function. Proper usage depends on the operator that is being
      applied. For example, the <code class="element">plus</code> operator may have zero or more arguments,
@@ -1546,13 +1546,13 @@
 
         <td>
          <code class="parsing_ref">ContExp</code>,
-         <code class="parsing_ref">BvarQ</code>*,
+         <code class="parsing_ref">bvar</code>+,
          <code class="parsing_ref">ContExp</code>
         </td>
 
         <td>
          <code class="parsing_ref">ContExp</code>,
-         <code class="parsing_ref">BvarQ</code>*,
+         <code class="parsing_ref">bvar</code>+,
          <code class="parsing_ref">Qualifier</code>*,
          <code class="parsing_ref">ContExp</code>+
         </td>
@@ -1563,8 +1563,8 @@
      <p>Binding expressions are represented as MathML expression trees using the <code class="element">bind</code>
      element. Its first child is a MathML expression that represents a binding operator,
      for
-     example integral operator. This is followed by a non-empty list of <code class="element">bvar</code>
-     elements denoting the bound variables, and then the final child which is a general
+     example, an integral operator. This is followed by a non-empty list of <code class="element">bvar</code>
+     elements denoting the bound variables, and then the final child, which is a general
      Content MathML expression, known as the <em>body</em> of the binding.</p>
     </section>
 
@@ -1620,7 +1620,7 @@
      </table>
 
      <p>The <code class="element">bvar</code> element is used to denote the bound variable of a binding
-     expression, e.g. in sums, products, and quantifiers or user defined functions.</p>
+     expression, e.g. in sums, products, quantifiers, or user-defined functions.</p>
 
      <p>The content of a <code class="element">bvar</code> element is an <em>annotated variable</em>,
      i.e. either a content identifier represented by a <code class="element">ci</code> element or a
@@ -1646,7 +1646,7 @@
       </pre>
      </div>
 
-     <p>This <code class="attribute">id</code> based approach is especially helpful when constructions
+     <p>This <code class="attribute">id</code>-based approach is especially helpful when constructions
      involving bound variables are nested.</p>
 
      <p>It is sometimes necessary to associate additional
@@ -1677,7 +1677,7 @@
       </pre>
      </div>
 
-     <p>In non-Strict Content markup, the <code class="element">bvar</code> element is used in
+     <p>In non-Strict Content Markup, the <code class="element">bvar</code> element is used in
      a number of idiomatic constructs.  These are described in <a href="#contm_qualifiers"></a> and <a href="#contm_structure_extended"></a>.</p>
     </section>
 
@@ -1691,22 +1691,22 @@
 
      <p>A bound variable
      <math class="doc" alttext="x"><mi>x</mi></math>
-     may be renamed to say
+     may be renamed to, say,
      <math class="doc" alttext="y"><mi>y</mi></math>
      so long as
      <math class="doc" alttext="y"><mi>y</mi></math>
      does not occur free in the body of the binding, or in any annotations of
-     the bound variable,
+     the bound variable
      <math class="doc" alttext="x"><mi>x</mi></math>
-     to be renamed, or later bound variables.</p>
+     to be renamed or of later bound variables.</p>
 
      <p>If a bound variable
      <math class="doc" alttext="x"><mi>x</mi></math>
      is renamed, all free occurrences of
      <math class="doc" alttext="x"><mi>x</mi></math>
      in annotations in its <code class="element">bvar</code> element,
-     any following <code class="element">bvar</code> children of the <code class="element">bind</code>
-     and in the expression in the body of the <code class="element">bind</code> should be renamed.</p>
+     in any following <code class="element">bvar</code> children of the <code class="element">bind</code>,
+     and in the body of the <code class="element">bind</code> should be renamed.</p>
 
      <p> In the example in the previous section, note how renaming
      <math class="doc" alttext="x"><mi>x</mi></math>
@@ -1721,7 +1721,7 @@
      <math class="doc" alttext="y"><mi>y</mi></math>
      is free in the body of the binding and would be
      <em>captured</em>, producing the expression
-     <math class="doc" alttext="&#x2200;y . y+y=y+y"><mo>&#x2200;</mo><mi>y</mi><mo>.</mo><mi>y</mi><mo>+</mo><mi>y</mi><mo>=</mo><mi>y</mi><mo>+</mo><mi>y</mi></math>
+     <math class="doc" alttext="&#x2200;y . y+y=y+y"><mo>&#x2200;</mo><mi>y</mi><mo>.</mo><mi>y</mi><mo>+</mo><mi>y</mi><mo>=</mo><mi>y</mi><mo>+</mo><mi>y</mi></math>,
      which is not equivalent to the original expression.</p>
 
     </section>
@@ -1734,7 +1734,7 @@
      <code class="meta-code">&lt;ci&gt;s&lt;/ci&gt;</code> are Content MathML expressions
      that render as the Presentation MathML expressions
      <code class="meta-code">&lt;mi&gt;B&lt;/mi&gt;</code> and
-     <code class="meta-code">&lt;mi&gt;S&lt;/mi&gt;</code>
+     <code class="meta-code">&lt;mi&gt;S&lt;/mi&gt;</code>,
      then the sample rendering of a binding element is as follows:</p>
 
      <div id="contm_bvar_render" class="mathml-example">
@@ -1836,8 +1836,8 @@
      attribute of the root node of the expression tree.  When building a
      MathML expression tree, the <code class="element">share</code> element is equivalent to a copy of the MathML
      expression tree referenced by the <code class="attribute" data-diff="chg">src</code> attribute. Note that this copy is
-     <em>structurally equal</em>, but not identical to the element referenced. The
-     values of the <code class="element">share</code> will often be relative URI references, in which case they
+     <em>structurally equal</em>, but not identical, to the element referenced. The
+     values of the <code class="attribute" data-diff="chg">src</code> attribute will often be relative URI references, in which case they
      are resolved using the base URI of the document containing the <code class="element">share</code> element.
      </p>
 
@@ -1922,9 +1922,9 @@
      <p>Say that an element <em>dominates</em> all its children and all
      elements they dominate. Say also that a
      <code class="element">share</code> element dominates its target, i.e. the element that carries the
-     <code class="attribute">id</code> attribute pointed to by the <code class="attribute" data-diff="chg">src</code> attribute. For instance in the
+     <code class="attribute">id</code> attribute pointed to by the <code class="attribute" data-diff="chg">src</code> attribute. For instance, in the
      representation on the right above, the <code class="element">apply</code> element with <code>id="t1"</code> and also the
-     second <code class="element">share</code> (with <code data-diff="chg">src="t11"</code>) both dominate the
+     first <code class="element">share</code> (with <code data-diff="chg">src="#t11"</code>) both dominate the
      <code class="element">apply</code> element with <code>id="t11"</code>.</p>
 
      <p>The occurrences of the <code class="element">share</code> element must obey the following global
@@ -1952,7 +1952,7 @@
      fraction
      <math class="doc" alttext="1/(1+1/(1+..."><mn>1</mn><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mo>&#x22EF;</mo></math>&#160;.
      However, the procedure of building an expression tree by replacing
-     <code class="element">share</code> element does not terminate for such an
+     <code class="element">share</code> elements does not terminate for such an
      expression, and hence such expressions are not allowed by Content MathML.</p>
 
      <p>Note that the acyclicity constraint is not restricted to such simple cases, as the
@@ -2020,7 +2020,7 @@
      one with <code>id="orig"</code>
      (the one explicitly represented) and one with <code>id="copy"</code>,
      represented by the <code class="element">share</code> element.
-     In the original, explicitly-represented term,
+     In the original, explicitly represented term,
      the variable <math alttext="x" class="doc"><mi>x</mi></math> is bound by the
      <em>outer</em> <code class="element">bind</code> element.
      However, in the copy, the variable <math alttext="x" class="doc"><mi>x</mi></math> is
@@ -2031,8 +2031,8 @@
      <p>Using references that capture variables in this way can easily lead to representation
      errors, and is not recommended.  For instance, using
      &#x3b1;-conversion to rename the inner occurrence of <math alttext="x" class="doc"><mi>x</mi></math>
-     into, say, <math alttext="x" class="doc"><mi>y</mi></math> leads to the semantically equivalent expression
-     <math alttext="λx.f(λx.g(x),g(x))" class="doc">
+     into, say, <math alttext="y" class="doc"><mi>y</mi></math> leads to the semantically equivalent expression
+     <math alttext="λx.f(λy.g(y),g(x))" class="doc">
       <mi>&#x03bb;</mi><mi>x</mi><mo>.</mo>
       <mrow><mi>f</mi><mrow><mrow><mo>(</mo>
       <mrow><mi>&#x03bb;</mi><mi>y</mi><mo>.</mo><mrow><mi>g</mi><mo>(</mo><mi>y</mi><mo>)</mo></mrow></mrow>
@@ -2045,7 +2045,7 @@
      <math alttext="g(x)" class="doc">
       <mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo>
       </math>.
-     Replacing <math alttext="x" class="doc"><mi>x</mi></math> with <math alttext="x" class="doc"><mi>y</mi></math> in the inner
+     Replacing <math alttext="x" class="doc"><mi>x</mi></math> with <math alttext="y" class="doc"><mi>y</mi></math> in the inner
      <code class="element">bvar</code> without replacing the <code class="element">share</code> element results in a change
      in semantics.</p>
     </section>
@@ -2068,11 +2068,11 @@
     <code class="element">semantics</code> element to wrap the annotated element and the
     <code class="element">annotation-xml</code> and <code class="element">annotation</code> elements used for representing the
     annotations themselves. The use of the <code class="element">semantics</code>, <code class="element">annotation</code> and
-    <code class="element">annotation-xml</code> is described in detail in <a href="#mixing"></a>.</p>
+    <code class="element">annotation-xml</code> elements is described in detail in <a href="#mixing"></a>.</p>
 
     <p>The <code class="element">semantics</code> element is considered part of both
     presentation MathML and Content MathML. MathML considers a <code class="element">semantics</code> element
-    (strict) Content MathML, if and only if its first child is (strict) Content MathML.</p>
+    (strict) Content MathML if and only if its first child is (strict) Content MathML.</p>
 
    </section>
 
@@ -2267,7 +2267,7 @@
     </table>
 
     <p>The content of <code class="element">cbytes</code> represents a stream of bytes as a
-    sequence of characters in Base64 encoding, that is it matches the
+    sequence of characters in Base64 encoding; that is, it matches the
     base64Binary data type defined in [[XMLSchemaDatatypes]]. All white space is ignored.</p>
 
     <p>The <code class="element">cbytes</code> element is mainly used for OpenMath
@@ -2298,7 +2298,7 @@
    </p>
 
    <p>At the same time, many notational idioms of mathematics are not
-   straightforward to represent directly with Strict Content markup.
+   straightforward to represent directly with Strict Content Markup.
    For example, standard notations for sums, integrals, sets, piecewise
    functions and many other common constructions require non-obvious
    technical devices, such as the introduction of lambda functions, to
@@ -2309,7 +2309,7 @@
    such idiomatic constructs, and their Strict Content equivalents.
    Specific constructions are discussed in detail in <a href="#contm_structure_extended"></a>.</p>
 
-   <p>Most idiomatic constructions which Content markup addresses fall
+   <p>Most idiomatic constructions which Content Markup addresses fall
    into about a dozen classes.  Some of these classes, such as <a class="intref" href="#contm_container"><em>container elements</em></a>, have
    their own syntax. Similarly, a small number of non-Strict
    constructions involve a single element with an exceptional syntax,
@@ -2326,7 +2326,7 @@
    section, and rewrite rules for exceptional constructs involving a
    single operator are given in <a href="#contm_structure_extended"></a>. The
    complete algorithm for rewriting arbitrary Content MathML as Strict
-   Content markup is summarized at the end of the Chapter in <a href="#contm_p2s"></a>.
+   Content Markup is given in <a href="#contm_p2s"></a>.
    </p>
 
    <section>
@@ -2337,7 +2337,7 @@
     contains a collection of elements, so it is natural for the
     markup for a set to contain the markup for its constituent
     elements. The markup for a set may define the set of elements
-    explicitly by enumerating them, or implicitly by rule that uses
+    explicitly by enumerating them, or implicitly by a rule that uses
     qualifier elements. In either case, the markup for the elements is
     contained in the markup for the set, and this style of
     representation is called <em>container markup</em> in MathML. By
@@ -2391,7 +2391,7 @@
 
      <div class="strict-mathml-example" id="contm_strict-set-bvar">
 
-      <p>Another example of container markup, where the list of arguments is
+      <p>Here is another example of container markup, where the list of arguments is
       given indirectly as an expression with a bound variable. The container markup
       for the set of even integers is:</p>
 
@@ -2446,7 +2446,7 @@
 
      <div class="strict-mathml-example" id="contm_strict-lambda">
 
-      <p>This example shows the use of <code class="element">lambda</code> container element and the equivalent use of <code class="element">bind</code> in Strict Content MathML</p>
+      <p>This example shows the use of the <code class="element">lambda</code> container element and the equivalent use of <code class="element">bind</code> in Strict Content MathML:</p>
 
       <div class="example mathml mml4c">
        <pre>&lt;lambda&gt;&lt;bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/bvar&gt;&lt;ci&gt;x&lt;/ci&gt;&lt;/lambda&gt;</pre>
@@ -2470,7 +2470,7 @@
 
     <p>MathML allows the use of the <code class="element">apply</code> element to perform
     variable binding in non-Strict constructions instead of
-    the <code class="element">bind</code> element.  This usage conserves backwards
+    the <code class="element">bind</code> element.  This usage preserves backward
     compatibility with MathML 2.  It also simplifies the encoding of
     several constructs involving bound variables with qualifiers as
     described <a class="intref" href="#contm_qualifiers">below</a>.</p>
@@ -2479,7 +2479,7 @@
     in two situations.  First, when the operator to be applied is
     itself a binding operator, the <code class="element">apply</code> element merely
     substitutes for the <code class="element">bind</code> element.  The logical quantifiers
-    <code class="emptytag">&lt;forall/&gt;</code>, <code class="emptytag">&lt;exists/&gt;</code> and the
+    <code class="emptytag">&lt;forall/&gt;</code> and <code class="emptytag">&lt;exists/&gt;</code>, and the
     container element <code class="element">lambda</code> are the primary examples of this
     type.</p>
 
@@ -2495,13 +2495,13 @@
     idiomatic in nature, and do not always involve true variable
     binding, one cannot expect systematic renaming (alpha-conversion)
     of variables <q>bound</q> with <code class="element">apply</code> to preserve meaning in
-    all cases.  An example for this is the <code class="element">diff</code> element where
+    all cases.  An example of this is the <code class="element">diff</code> element, where
     the <code class="element">bvar</code> term is technically not bound at all.</p>
 
     <div class="strict-mathml-example" id="contm_strict-apply-bvar">
 
      <p>The following example illustrates the use of <code class="element">apply</code>
-     with a binding operator.  In these cases, the corresponding Strict
+     with a binding operator.  In such cases, the corresponding Strict
      equivalent merely replaces the <code class="element">apply</code> element with a
      <code class="element">bind</code> element:</p>
 
@@ -2575,7 +2575,7 @@
     together with some additional data.  The additional data is either
     implicit in conventional notation, such as a bound variable, or
     thought of as part of the operator, as is the case with the limits
-    of a definite integral.  MathML 3 uses <em>qualifier</em>
+    of a definite integral.  MathML uses <em>qualifier</em>
     elements to represent the additional data in such cases.</p>
 
     <p>Qualifier elements are always used in conjunction with operator or container
@@ -2627,7 +2627,7 @@
      restrict the values of a bound variable.  The most general qualifier
      is <code class="element">domainofapplication</code>. It is used to specify a set (perhaps
      with additional structure, such as an ordering or metric) over which
-     an operation is to take place. The <code class="element">interval</code> qualifier, and
+     an operation is to take place. The <code class="element">interval</code> qualifier and
      the pair <code class="element">lowlimit</code> and <code class="element">uplimit</code> also restrict a bound
      variable to a set in the special case where the set is an
      interval.
@@ -2646,10 +2646,10 @@
 
      <p>In most cases, any of the qualifiers capable of representing the
      domain of interest can be used interchangeably. The most general
-     qualifier is <code class="element">domainofapplication</code>, and therefore has a
+     qualifier is <code class="element">domainofapplication</code>, which therefore has a
      privileged role. It is the preferred form, unless there are
      particular idiomatic reasons to use one of the other qualifiers,
-     e.g. limits for an integral.  In MathML 3, the other forms are treated
+     e.g. limits for an integral.  In MathML, the other forms are treated
      as shorthand notations for <code class="element">domainofapplication</code> because they
      may all be rewritten as equivalent <code class="element">domainofapplication</code>
      constructions.  The rewrite rules to do this are given below. The other
@@ -2735,7 +2735,7 @@
      together with <code class="element">domainofapplication</code> is quite powerful.  For
      example, to extend the previous example to a multivariate domain, one
      may use an extra bound variable and a domain of application
-     corresponding to a cartesian product:</p>
+     corresponding to a Cartesian product:</p>
 
      <div class="example mathml mml4c">
       <pre>
@@ -2797,13 +2797,13 @@
      <p>The <a class="intref" href="#contm_degree"><code class="element">degree</code></a> element is a qualifier used to specify the
      <q>degree</q> or <q>order</q> of an operation.  MathML uses the
      <code class="element">degree</code> element in this way in three contexts: to specify the degree of a
-     root, a moment, and in various derivatives. Rather than introduce special elements
+     root, the degree of a moment, and the order of a derivative. Rather than introduce special elements
      for
      each of these families, MathML provides a single general construct, the
-     <code class="element">degree</code> element in all three cases.</p>
+     <code class="element">degree</code> element, in all three cases.</p>
 
      <p>Note that the <code class="element">degree</code> qualifier is not used to restrict a bound variable in
-     the same sense of the qualifiers discussed above.  Indeed, with roots and moments,
+     the same sense as the qualifiers discussed above.  Indeed, with roots and moments,
      no
      bound variable is involved at all, either explicitly or implicitly. In the case of
      differentiation, the <code class="element">degree</code> element is used in conjunction with a
@@ -2812,7 +2812,7 @@
      <p>For the usage of <code class="element">degree</code> with the <a class="intref" href="#contm_binary_arith"><code class="element">root</code></a> and <a class="intref" href="#contm_moment"><code class="element">moment</code></a> operators, see the discussion of those
      operators below. The usage of <code class="element">degree</code> in differentiation is more complex.  In
      general, the <code class="element">degree</code> element indicates the order of the derivative with
-     respect to that variable. The degree element is allowed as the second child of a
+     respect to a given variable. The degree element is allowed as the second child of a
      <code class="element">bvar</code> element identifying a variable with respect to which the derivative is
      being taken. Here is an example of a second derivative using the <code class="element">degree</code>
      qualifier:</p>
@@ -2902,8 +2902,8 @@
      
      <p>The <code class="element">plus</code> and <code class="element">times</code> elements represent the addition and multiplication operators.  The
      arguments are normally specified explicitly in the enclosing
-     <code class="element">apply</code> element.  As an n-ary commutative operator, they can
-     be used with qualifiers to specify arguments, however,
+     <code class="element">apply</code> element.  As n-ary commutative operators, they can
+     be used with qualifiers to specify arguments; however,
      this is discouraged, and the <code class="element">sum</code> or <code class="element">product</code> operators should be
      used to represent such expressions instead.</p>
 
@@ -2928,9 +2928,9 @@
 
      </section>
 
-     <p>The <code class="element">gcd</code> and <code class="element">lcm</code> elements represent the n-ary operators which return the greatest common divisor, or least common multiple of their arguments. The arguments may be explicitly specified in the enclosing apply element, or specified by quantifiers.</p>
+     <p>The <code class="element">gcd</code> and <code class="element">lcm</code> elements represent the n-ary operators which return the greatest common divisor or least common multiple, respectively, of their arguments. The arguments may be explicitly specified in the enclosing apply element, or specified by qualifiers.</p>
      
-     <p>These default renderings are English-language locale specific: other locales may have
+     <p>These default renderings are specific to the English-language locale; other locales may have
      different default renderings.</p>
 
      <section class="fold">
@@ -3177,11 +3177,6 @@
      and codomain of the constituent functions in a composition; the domain of the
      resulting composition may be empty.</p>
 
-     <p>The <code class="element">compose</code> element is a commutative n-ary operator.  Consequently, it may be
-     lifted to the induced operator defined on a collection of arguments indexed by a (possibly
-     infinite) set by using qualifier elements as described in <a href="#contm_nary_functional"></a>.
-     </p>
-
      <section class="fold">
       <h6 id="fns1.compose.ex1">Examples</h6>
 
@@ -3266,7 +3261,7 @@
 
      <p><code class="element">and</code> is true if all arguments are true, and false otherwise.<br/>
      <code class="element">or</code> is true if any of the arguments are true, and false otherwise.<br/>
-     <code class="element">xor</code> is the logical <q>exclusive or</q> function. It is true if there are an odd number of true arguments or false otherwise.</p>
+     <code class="element">xor</code> is the logical <q>exclusive or</q> function. It is true if there are an odd number of true arguments, and false otherwise.</p>
      
       
      <section class="fold">
@@ -3390,7 +3385,7 @@
 
      <p>When two arguments are given, and the first is a vector or list, the second argument
      specifies the index of an entry in the list or vector. If the first argument is a
-     matrix then
+     matrix, then
      the second argument specifies the index of a matrix row.</p>
 
      <p>When three arguments are given, the last one is ignored for a list or vector, and
@@ -3480,7 +3475,7 @@
      and denotes the set that contains all the elements that occur in any
      of them.</p>
 
-     <p>The <code class="element">intersect</code> element is used to denote the n-ary union of sets. It takes sets as arguments,
+     <p>The <code class="element">intersect</code> element is used to denote the n-ary intersection of sets. It takes sets as arguments,
      and denotes the set that contains all the elements that occur in all
      of them.</p>
  <p>The <code class="element">cartesianproduct</code> element is used to represent the
@@ -3599,7 +3594,7 @@
      <p>A vector is an ordered n-tuple of values representing an element of an
      n-dimensional vector space.</p>
 
-     <p>For purposes of interaction with matrices and matrix multiplication, vectors are
+     <p>For purposes of interaction with matrices and matrix multiplication, a vector is
      regarded as equivalent to a matrix consisting of a single column, and the transpose
      of
      a vector as a matrix consisting of a single row. </p>
@@ -3747,9 +3742,9 @@
      </p>
 
 
-     <p>The <code class="element">set</code> element represents the n-ary function which constructs a mathematical set from its arguments. The <code class="element">set</code> element takes the attribute <code class="attribute">type</code> which may have the values <code class="attributevalue">set</code> and <code class="attributevalue">multiset</code>. The members of the set to be constructed may be given explicitly as child elements of the constructor, or specified by rule as described in <a href="#contm_container_constructor"></a>.  There is no implied ordering to the elements of a set.</p>
+     <p>The <code class="element">set</code> element represents the n-ary function which constructs a mathematical set from its arguments. The <code class="element">set</code> element takes the attribute <code class="attribute">type</code>, which may have the values <code class="attributevalue">set</code> and <code class="attributevalue">multiset</code>. The members of the set to be constructed may be given explicitly as child elements of the constructor, or specified by rule as described in <a href="#contm_container_constructor"></a>.  There is no implied ordering to the elements of a set.</p>
 
-     <p>The <code class="element">list</code> element represents the n-ary function which constructs a list from its arguments. Lists differ from sets in that there is an explicit order to the elements. The <code class="element">list</code> element takes the attribute <code class="attribute">order</code> which may have the values <code class="attributevalue">numeric</code> and <code class="attributevalue">lexicographic</code>. The list entries and order may be given explicitly or specified by rule as described in <a href="#contm_container_constructor"></a>.</p>
+     <p>The <code class="element">list</code> element represents the n-ary function which constructs a list from its arguments. Lists differ from sets in that there is an explicit order to the elements. The <code class="element">list</code> element takes the attribute <code class="attribute">order</code>, which may have the values <code class="attributevalue">numeric</code> and <code class="attributevalue">lexicographic</code>. The list entries and order may be given explicitly or specified by rule as described in <a href="#contm_container_constructor"></a>.</p>
 
      <section class="fold">
       <h6 id="set.ex1">Examples (Explicit elements)</h6>
@@ -3789,7 +3784,7 @@
 
      </section>
 
-     <p>In general sets and lists can be constructed by providing a function and
+     <p>In general, sets and lists can be constructed by providing a function and
      a domain of application.  The elements correspond to the
      values obtained by evaluating the function at the points of the
      domain. When this method is used for lists, the ordering of the list elements
@@ -3926,13 +3921,13 @@
      <p>MathML allows transitive relations to be used with multiple
      arguments, to give a natural expression to <q>chains</q> of
      relations such as <i class="var">a</i> &lt; <i class="var">b</i> &lt; <i class="var">c</i> &lt;
-     <i class="var">d</i>. However unlike the case of the arithmetic operators, the
+     <i class="var">d</i>. However, unlike the case of the arithmetic operators, the
      underlying symbols used in the Strict Content MathML are classed as
      binary, so it is not possible to use
      <a class="omsymbol" href="https://openmath.org/cd/fns2#apply_to_list">apply_to_list</a> as in the previous
      section, but instead a similar function
      <a class="omsymbol" href="https://openmath.org/cd/fns2#predicate_on_list">predicate_on_list</a> is used, the
-     semantics of which is essentially to take the conjunction of applying
+     semantics of which are essentially to take the conjunction of applying
      the predicate to elements of the domain two at a time.</p>
 
      <p>
@@ -4039,20 +4034,20 @@
 
      <p>MathML allows transitive relations to be used with multiple
      arguments, to give a natural expression to <q>chains</q> of
-     relations such as <i class="var">a</i> &lt; <i class="var">b</i> &lt; <i class="var">c</i> &lt;
-     <i class="var">d</i>. However unlike the case of the arithmetic operators, the
+     relations such as <i class="var">a</i> &#x2286; <i class="var">b</i> &#x2286; <i class="var">c</i> &#x2286;
+     <i class="var">d</i>. However, unlike the case of the arithmetic operators, the
      underlying symbols used in the Strict Content MathML are classed as
      binary, so it is not possible to use
      <a class="omsymbol" href="https://openmath.org/cd/fns2#apply_to_list">apply_to_list</a> as in the previous
      section, but instead a similar function
      <a class="omsymbol" href="https://openmath.org/cd/fns2#predicate_on_list">predicate_on_list</a> is used, the
-     semantics of which is essentially to take the conjunction of applying
+     semantics of which are essentially to take the conjunction of applying
      the predicate to elements of the domain two at a time.</p>
 
 
 
      <p>The <code class="element">subset</code> and <code class="element">prsubset</code> elements represent respectively the subset and proper subset relations.  They are used to denote that the
-     first argument is a subset or proper subset of the second.  As described above they may also be used as an n-ary operator to express
+     first argument is a subset or proper subset of the second.  As described above, they may also be used as n-ary operators to express
      that each argument is a subset or proper subset of its predecessor.</p>
 
      <section class="fold">
@@ -4107,31 +4102,31 @@
      </p>
      
      <p>The MathML elements <code class="element">max</code>, <code class="element">min</code> and some statistical
-     elements such as <code class="element">mean</code> may be used  as an n-ary function as in
-     the above classes, however a special interpretation is given in the
+     elements such as <code class="element">mean</code> may be used as n-ary functions as in
+     the above classes; however, a special interpretation is given in the
      case that a single argument is supplied. If a single argument is
-     supplied the function is applied to the elements represented by the
+     supplied, the function is applied to the elements represented by the
      argument.</p>
 
      <p>The underlying symbol used in Strict Content MathML for these
-     elements is <em>Unary</em> and so if the MathML is used with
+     elements is <em>unary</em>, and so if the MathML is used with
      0 or more than 1 argument, the function is applied to the set
      constructed from the explicitly supplied arguments according to the
-     following rule.</p>
+     rules in <a href="#contm_p2s_minmax"></a>.</p>
 
 
      <p>The <code class="element">min</code> element denotes the minimum function, which returns the smallest of
      the arguments to which it is applied.  Its arguments may be explicitly specified in
      the
      enclosing <code class="element">apply</code> element, or specified using qualifier
-     elements as described in <a href="#contm_nary_unary_minmax"></a>.  Note that when applied to infinite sets of arguments, no
+     elements as described in <a href="#contm_qualifiers"></a>.  Note that when applied to infinite sets of arguments, no
      minimal argument may exist.</p>
 
      <p>The <code class="element">max</code> element denotes the maximum function, which
      returns the largest of the arguments to which it is applied.  Its
      arguments may be explicitly specified in the enclosing
      <code class="element">apply</code> element, or specified using qualifier elements
-     as described in <a href="#contm_nary_unary_minmax"></a>.  Note that when applied to
+     as described in <a href="#contm_qualifiers"></a>.  Note that when applied to
      infinite sets of arguments, no maximal argument may exist.</p>
 
      <section class="fold">
@@ -4241,21 +4236,21 @@
       <a class="intref" href="#parsing_nary-stats.class">Schema Class</a>
      </p>
 
-     <p>Some statistical MathML elements, 
-     elements such as <code class="element">mean</code> may be used  as an n-ary function as in
-     the above classes, however a special interpretation is given in the
+     <p>Some statistical MathML elements,
+     such as <code class="element">mean</code>, may be used as n-ary functions as in
+     the above classes; however, a special interpretation is given in the
      case that a single argument is supplied. If a single argument is
-     supplied the function is applied to the elements represented by the
+     supplied, the function is applied to the elements represented by the
      argument.</p>
 
      <p>The underlying symbol used in Strict Content MathML for these
-     elements is <em>Unary</em> and so if the MathML is used with
+     elements is <em>unary</em>, and so if the MathML is used with
      0 or more than 1 argument, the function is applied to the set
      constructed from the explicitly supplied arguments according to the
-     following rule.</p>
+     rules in <a href="#contm_p2s_minmax"></a>.</p>
 
 
-     <p>The <code class="element">mean</code> element represents the function returning arithmetic mean or average of a
+     <p>The <code class="element">mean</code> element represents the function returning the arithmetic mean or average of a
      data set or random variable.</p>
      
      <p>The <code class="element">median</code> element represents an operator returning the
@@ -4398,10 +4393,10 @@
 
      <p>Binary operators take two arguments and simply map to OpenMath
      symbols via <a>Rewrite: element</a>
-     without the need of any special rewrite rules. The binary
+     without the need for any special rewrite rules. The binary
      constructor <code class="element">interval</code> is similar but uses constructor syntax
      in which the arguments are children of the element, and the symbol
-     used depends on the type element as described in <a href="#contm_interval_sec"></a>.</p>
+     used depends on the <code class="attribute">closure</code> attribute as described in <a href="#contm_interval_sec"></a>.</p>
     
     <section>
      <h5 id="contm_binary_arith">Binary Arithmetic Operators:
@@ -4426,7 +4421,7 @@
      of integers <i class="var">a</i> and <i class="var">b</i> is the integer
      <i class="var">q</i> such that <i class="var">a</i> = <i class="var">b</i> * <i class="var">q</i> +
      <i class="var">r</i>, with |<i class="var">r</i>| less than |<i class="var">b</i>| and
-     <i class="var">a</i> * <i class="var">r</i> positive. In common usage, <i class="var">q</i>
+     <i class="var">a</i> * <i class="var">r</i> non-negative. In common usage, <i class="var">q</i>
      is called the quotient and <i class="var">r</i> is the remainder. </p>
 
      <p>The <code class="element">divide</code> element represents the division operator in a
@@ -4448,7 +4443,7 @@
      and <i class="var">b</i>, it returns the unique integer <i class="var">r</i> such that
      <i class="var">a</i> = <i class="var">b</i> * <i class="var">q</i> + <i class="var">r</i>, with
      |<i class="var">r</i>| less than |<i class="var">b</i>| and <i class="var">a</i> *
-     <i class="var">r</i> positive.</p>
+     <i class="var">r</i> non-negative.</p>
 
      <p>The <code class="element">root</code> element is used to extract roots. The kind of root to be taken is
      specified by a <q>degree</q> element, which should be given as the second child of
@@ -4547,14 +4542,14 @@
 
 
      <p>The <code class="element">implies</code> element represents the logical implication
-     function which takes two Boolean expressions as arguments. It
+     function, which takes two Boolean expressions as arguments. It
      evaluates to false if the first argument is true and the second
-     argument is false, otherwise it evaluates to true.</p>
+     argument is false; otherwise, it evaluates to true.</p>
 
      
      <p>The <code class="element">equivalent</code> element represents the relation that
      asserts two Boolean expressions are logically equivalent,
-     that is have the same Boolean value for any inputs.</p>
+     that is, have the same Boolean value for any inputs.</p>
 
      <section class="fold">
       <h6 id="logic1.binary-logical.ex1">Examples</h6>
@@ -4615,7 +4610,7 @@
 
 
      <p>The <code class="element">neq</code> element represents the binary inequality
-     relation, i.e. the relation <q>not equal to</q> which returns true unless
+     relation, i.e. the relation <q>not equal to</q>, which returns true unless
      the two arguments are equal.</p>
 
      <p>The <code class="element">approx</code> element represents the relation that asserts
@@ -4623,8 +4618,8 @@
 
 
       <p>The <code class="element">factorof</code> element is used to indicate the
-     mathematical relationship that the first argument <q>is a factor of</q>
-     the second. This relationship is true if and only
+     mathematical relationship that the first argument, <i class="var">a</i>, <q>is a factor of</q>
+     the second, <i class="var">b</i>. This relationship is true if and only
      if <i class="var">b</i> mod <i class="var">a</i> = 0.</p>
 
      <section class="fold">
@@ -4762,7 +4757,7 @@
 
      <p>The <code class="element">vectorproduct</code> element
      represents the vector product. It takes two three-dimensional
-     vector arguments and represents as value a three-dimensional
+     vector arguments and returns as value a three-dimensional
      vector.</p>
 
      <p>The <code class="element">scalarproduct</code> element
@@ -4876,11 +4871,11 @@
 
 
 
-     <p>The <code class="element">in</code> element represents the set inclusion relation.
+     <p>The <code class="element">in</code> element represents the set membership relation.
      It has two arguments, an element and a set. It is used to denote
      that the element is in the given set.</p>
 
-     <p>The <code class="element">notin</code> represents the negated set inclusion
+     <p>The <code class="element">notin</code> element represents the negated set membership
      relation. It has two arguments, an element and a set. It is
      used to denote that the element is not in the given set.</p>
 
@@ -4974,7 +4969,7 @@
     <h4 id="contm_unary">Unary Operators</h4>
 
          <p>Unary operators take a single argument and map to OpenMath symbols
-     via <a>Rewrite: element</a> without the need of any special rewrite rules.</p>
+     via <a>Rewrite: element</a> without the need for any special rewrite rules.</p>
 
 
     <section>
@@ -4986,8 +4981,8 @@
       <a class="intref" href="#parsing_unary-logical.class">Schema Class</a>
      </p>
          
-     <p>The <span><code class="element">not</code></span> element represents the logical not function
-     which takes one Boolean argument, and returns the opposite Boolean
+     <p>The <span><code class="element">not</code></span> element represents the logical not function,
+     which takes one Boolean argument and returns the opposite Boolean
      value.</p>
 
      <section class="fold">
@@ -5071,8 +5066,8 @@
      <p>The <code class="element">ceiling</code> element represents the operation that rounds
      up (towards positive infinity) to the nearest integer. This function
      takes one real number as an argument and returns an integer.</p>
-     <p>The <code class="element">exp</code> element represents the exponentiation function
-     associated with the inverse of the ln function. It takes one
+     <p>The <code class="element">exp</code> element represents the exponential function,
+     the inverse of the <code class="element">ln</code> function. It takes one
      argument.</p>
 
      <p>The <code class="element">minus</code> element can be used as
@@ -5083,7 +5078,7 @@
 
      <p>The <code class="element">root</code> element in MathML is
      treated as a unary element taking an optional <code
-     class="element">degree</code> qualifier, however it represents
+     class="element">degree</code> qualifier; however, it represents
      the binary operation of taking an nth root, and is described in
      <a href="#contm_binary_arith"></a>.</p>
      
@@ -5331,7 +5326,7 @@
      <dfn id="contm_domain"><code class="defn emptytag">&lt;domain/&gt;</code></dfn>,
      <dfn id="contm_codomain"><code class="defn emptytag">&lt;codomain/&gt;</code></dfn>,
      <dfn id="contm_image"><code class="defn emptytag">&lt;image/&gt;</code></dfn>,
-     <dfn id="contm_ln"><code class="defn emptytag">&lt;ln/&gt;</code></dfn>,
+     <dfn id="contm_ln"><code class="defn emptytag">&lt;ln/&gt;</code></dfn>
      <!--<code class="defn emptytag">&lt;log/&gt;</code>--><!--,
      <dfn id="contm_moment"><code class="defn emptytag">&lt;moment/&gt;</code></dfn>-->
      </h5>
@@ -5356,9 +5351,9 @@
      function to which it is applied.  The domain is the set of values
      over which the function is defined.</p>
 
-     <p>The <code class="element">codomain</code> represents the codomain, or range, of the function
+     <p>The <code class="element">codomain</code> element represents the codomain, or range, of the function
      to which it is applied.  Note that the codomain is not necessarily
-     equal to the image of the function, it is merely required to contain
+     equal to the image of the function; it is merely required to contain
      the image.</p>
 
       <p>The <code class="element">image</code> element represents the image of
@@ -5717,25 +5712,26 @@
 
 
      <p>The <code class="element">divergence</code> element is the vector calculus divergence
-     operator, often called div. It represents the divergence function
-     which takes one argument which should be a vector of scalar-valued
+     operator, often called div. It represents the divergence function,
+     which takes one argument, which should be a vector of scalar-valued
      functions, intended to represent a vector-valued function, and returns
      the scalar-valued function giving the divergence of the argument.</p>
 
      <p>The <code class="element">grad</code> element is the vector calculus gradient operator, often called
      grad. It is used to represent the grad function, which takes one
-     argument which should be a scalar-valued function and returns a
+     argument, which should be a scalar-valued function, and returns a
      vector of functions.</p>
 
      <p>The <code class="element">curl</code> element is used to represent the curl function
-     of vector calculus. It takes one argument which should be a vector
+     of vector calculus. It takes one argument, which should be a vector
      of scalar-valued functions, intended to represent a vector-valued
      function, and returns a vector of functions.</p>
 
      <p>The <code class="element">laplacian</code> element represents the Laplacian operator of
-     vector calculus.  The Laplacian takes a single argument which is a
-     vector of scalar-valued functions representing a vector-valued
-     function, and returns a vector of functions.</p>
+     vector calculus.  The Laplacian takes a single argument, which should
+     be either a scalar-valued function or a vector of scalar-valued functions
+     representing a vector-valued function. It returns a scalar-valued function
+     or a vector of functions, respectively.</p>
 
      <section class="fold">
       <h6  id="veccalc1.ex1">Examples</h6>
@@ -5826,7 +5822,7 @@
 
 
 
-     <p>The functions defining the coordinates may be defined implicitly as expressions defined
+     <p>The functions defining the coordinates may be defined implicitly as expressions
      in terms of the coordinate names, in which case the coordinate names must be provided
      as
      bound variables.</p>
@@ -5970,13 +5966,13 @@
      </p>
 
 
-     <p>The <code class="element">moment</code> element is used to denote the <i class="var">i</i>th moment of a set of data set or
+     <p>The <code class="element">moment</code> element is used to denote the <i class="var">i</i>th moment of a data set or
      random variable. The <code class="element">moment</code> function accepts the <code class="element">degree</code> and
-     <code class="element">momentabout</code> qualifiers. If present, the <code class="element">degree</code> schema denotes the order of
+     <code class="element">momentabout</code> qualifiers. If present, the <code class="element">degree</code> element denotes the order of
      the moment. Otherwise, the moment is assumed to be the first order moment. When used
      with
-     <code class="element">moment</code>, the <code class="element">degree</code> schema is expected to contain a
-     single child. If present, the <code class="element">momentabout</code> schema denotes the
+     <code class="element">moment</code>, the <code class="element">degree</code> element is expected to contain a
+     single child. If present, the <code class="element">momentabout</code> element denotes the
      point about which the moment is taken. Otherwise, the moment is
      assumed to be the moment about zero.</p>
 
@@ -6211,7 +6207,7 @@
 
 
      <p>The <code class="element">diff</code> element is the differentiation operator element for functions or
-     expressions of a single variable.  It may be applied directly to an actual function
+     expressions of a single variable.  It may be applied directly to an actual function,
      thereby denoting a function which is the derivative of the original function, or it
      can be
      applied to an expression involving a single variable.</p>
@@ -6310,7 +6306,7 @@
      functions or expressions in several variables.</p>
 
      <p>For the case of partial differentiation of a function, the
-     containing <code class="element">partialdiff</code> takes two arguments: firstly a list of
+     <code class="element">partialdiff</code> element takes two arguments: firstly a list of
      indices indicating by position which function arguments are involved in
      constructing the partial derivatives, and secondly the actual function
      to be partially differentiated.  The indices may be repeated.</p>
@@ -6469,7 +6465,7 @@
 
 
      <p>Constant symbols relate to mathematical constants such as e and true and
-     also to names of sets such as the Real Numbers, and Integers.
+     also to names of sets such as the Real Numbers and Integers.
      In Strict Content MathML, they rewrite simply to the corresponding
      symbol listed in the syntax tables for <a href="#cops_constant_arith">Arithmetic Constants</a> and <a href="#cops_constant_set">Set Theory Constants</a>.
      </p>
@@ -6660,9 +6656,9 @@ infinity (&#x221e;).</p>
 
 
 
-     <p>These elements represent the standard number sets,
-       Integers, Reals, Rationals, Natural Numbers (including zero), Complex Numbers, Prime Numbers,
-       and the Empty Set.</p>
+     <p>These elements represent the standard number sets:
+       Integers, Reals, Rationals, Natural Numbers (including zero), Complex Numbers, and Prime Numbers,
+       as well as the Empty Set.</p>
 
        <section class="fold">
 	<h6 id="set-constants.ex1">Examples</h6>
@@ -6770,7 +6766,7 @@ infinity (&#x221e;).</p>
 </section>
   
 <section>
- <h4 id="contm_special_forms">Special Element forms</h4>
+ <h4 id="contm_special_forms">Special Element Forms</h4>
     <section>
      <h5 id="contm_quantifier">Quantifiers:
      <dfn id="contm_forall"><code class="defn emptytag">&lt;forall/&gt;</code></dfn>,
@@ -6786,7 +6782,7 @@ infinity (&#x221e;).</p>
     
      <p>The <code class="element">forall</code> and <code class="defn emptytag">&lt;exists/&gt;</code>
      elements represent the universal (<q>for all</q>) and existential (<q>there exists</q>)
-     quantifiers which take one or more bound variables, and an
+     quantifiers, which take one or more bound variables, and an
      argument which specifies the assertion being quantified.
      In addition, <code class="element">condition</code> or other qualifiers may be used to limit the domain
      of the bound variables.</p>
@@ -7143,10 +7139,10 @@ infinity (&#x221e;).</p>
      <code class="element">bvar</code>, or by specifying a <code class="element">condition</code> on one or more bound variables.</p>
 
 
-     <p>The direction from which a limiting value is approached is given as an argument
+     <p>The direction from which a limiting value is approached is given as an argument to
      <a class="omsymbol" href="https://openmath.org/cd/limit1#limit">limit</a> in Strict Content MathML, which supplies the
      direction specifier symbols <a class="omsymbol" href="https://openmath.org/cd/limit1#both_sides">both_sides</a>, <a class="omsymbol" href="https://openmath.org/cd/limit1#above">above</a>, and <a class="omsymbol" href="https://openmath.org/cd/limit1#below">below</a> for this
-     purpose. The first correspond to the values <code class="attributevalue">all</code>, <code class="attributevalue">above</code>,
+     purpose. These correspond to the values <code class="attributevalue">all</code>, <code class="attributevalue">above</code>,
      and <code class="attributevalue">below</code> of the <code class="attribute">type</code> attribute of the <a class="intref" href="#contm_tendsto"><code class="element">tendsto</code></a>
      element. The <a class="omsymbol" href="https://openmath.org/cd/limit1#null">null</a> symbol corresponds to the case
      where no <code class="attribute">type</code> attribute is present.</p>
@@ -7236,7 +7232,7 @@ infinity (&#x221e;).</p>
 
    
     <section>
-     <h5 id="contm_piecewise_sec">Piecewise declaration <dfn id="contm_piecewise"><code class="defn starttag">&lt;piecewise&gt;</code></dfn>, <dfn id="contm_piece"><code class="defn starttag">&lt;piece&gt;</code></dfn>, <dfn id="contm_otherwise"><code class="defn starttag">&lt;otherwise&gt;</code></dfn></h5>
+     <h5 id="contm_piecewise_sec">Piecewise Declaration <dfn id="contm_piecewise"><code class="defn starttag">&lt;piecewise&gt;</code></dfn>, <dfn id="contm_piece"><code class="defn starttag">&lt;piece&gt;</code></dfn>, <dfn id="contm_otherwise"><code class="defn starttag">&lt;otherwise&gt;</code></dfn></h5>
 
      <p class="advisement">
       <a class="intref" href="#cops_piecewise">Operator Syntax</a>,
